@@ -362,10 +362,13 @@ class Mesh:
     faces: np.ndarray      # (M, 3) int
     opacity: float = 1.0
     roughness: float = 0.8
+    normals: np.ndarray | None = None  # (N, 3) unit vectors, optional
+    uv: np.ndarray | None = None       # (N, 2) in cm along the surface, optional
 
 
-def _grid_faces(rows: int, cols: int, keep=None) -> np.ndarray:
-    i, j = np.meshgrid(np.arange(rows - 1), np.arange(cols), indexing="ij")
+def _grid_faces(rows: int, cols: int, keep=None, wrap: bool = True) -> np.ndarray:
+    jn = cols if wrap else cols - 1
+    i, j = np.meshgrid(np.arange(rows - 1), np.arange(jn), indexing="ij")
     a = i * cols + j
     b = i * cols + (j + 1) % cols
     c = (i + 1) * cols + (j + 1) % cols
@@ -458,42 +461,119 @@ def _snap_boundary(dress: Dress, PH, H, G):
 
 
 def dress_mesh(dress: Dress) -> Mesh:
+    """Dress surface with UVs (cm) and smooth normals.
+
+    The phi grid has one extra column that duplicates phi = 0 at phi = 2 pi, so
+    texture coordinates can be cut at the side seam without a wrap-around face;
+    normals are computed periodically so the seam does not show in shading.
+    """
     L = dress.L
+    N = N_PHI_DRESS
     skirt_rows = np.linspace(dress.hem_h, L.waist, max(int((L.waist - dress.hem_h) / 1.0), 8) + 1)
     bodice_rows = np.arange(L.waist + 0.5, dress.top_h + 1e-6, 0.5)
     hs = np.concatenate([skirt_rows, bodice_rows])
-    phi = np.linspace(0, 2 * np.pi, N_PHI_DRESS, endpoint=False)
+    phi = np.linspace(0, 2 * np.pi, N + 1)
     PH, H = np.meshgrid(phi, hs)
     G = dress.coverage(PH, H)
     PH2, H2, usable = _snap_boundary(dress, PH, H, G)
     cov = G >= 0
-    corners_ok = usable[:-1] & usable[1:] & np.roll(usable[:-1], -1, axis=1) & np.roll(usable[1:], -1, axis=1)
-    any_cov = cov[:-1] | cov[1:] | np.roll(cov[:-1], -1, axis=1) | np.roll(cov[1:], -1, axis=1)
+    corners_ok = usable[:-1, :-1] & usable[1:, :-1] & usable[:-1, 1:] & usable[1:, 1:]
+    any_cov = cov[:-1, :-1] | cov[1:, :-1] | cov[:-1, 1:] | cov[1:, 1:]
     keep = corners_ok & any_cov
     pos = dress.position(PH2, H2)
-    # hem wave: lift/lower the lowest rows with the folds
     if dress.n_folds:
         wave = 0.25 * dress.A_hem * dress.R_hem * np.sin(dress.n_folds * PH + dress.psi[2] + np.pi / 2)
         weight = np.clip(1 - (H - dress.hem_h) / 6.0, 0, 1) ** 2
         pos[..., 1] += wave * weight
-    faces = _grid_faces(len(hs), N_PHI_DRESS, keep)
+
+    # periodic normals on the N unique columns, copied to the duplicate column
+    pu = pos[:, :N]
+    d_phi = np.roll(pu, -1, axis=1) - np.roll(pu, 1, axis=1)
+    d_h = np.gradient(pu, axis=0)
+    nrm = np.cross(d_h, d_phi)
+    nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True) + 1e-12
+    z0 = dress.body.z_off(np.clip(H[:, :N], L.form_bottom, L.neck_top))
+    radial = np.stack([pu[..., 0], np.zeros_like(z0), pu[..., 2] - z0], axis=-1)
+    flip = np.sum(nrm * radial, axis=-1) < 0
+    nrm[flip] *= -1
+    nrm = np.concatenate([nrm, nrm[:, :1]], axis=1)
+
+    # UVs: arc length around (row-mean radius) and height, both in cm
+    rad = np.hypot(pos[..., 0], pos[..., 2] - dress.body.z_off(np.clip(H, L.form_bottom, L.neck_top)))
+    uv = np.stack([PH2 * rad.mean(axis=1, keepdims=True), H2], axis=-1)
+
+    faces = _grid_faces(len(hs), N + 1, keep, wrap=False)
     used = np.unique(faces)
-    remap = -np.ones(len(hs) * N_PHI_DRESS, int)
+    remap = -np.ones(len(hs) * (N + 1), int)
     remap[used] = np.arange(len(used))
-    return Mesh("dress", dress.d.fabric.color, pos.reshape(-1, 3)[used], remap[faces], roughness=0.75)
+    return Mesh("dress", dress.d.fabric.color, pos.reshape(-1, 3)[used], remap[faces], roughness=0.75,
+                normals=nrm.reshape(-1, 3)[used], uv=uv.reshape(-1, 2)[used])
 
 
-def belt_mesh(dress: Dress) -> Mesh | None:
+def belt_mesh(dress: Dress, width: float | None = None) -> Mesh | None:
+    """Belt band at the waist; `width` forces one even if the design has none."""
     belt = dress.d.belt
-    if belt is None:
+    if belt is None and width is None:
         return None
+    w = width if width is not None else belt.width
+    color = belt.color if belt is not None else "#1a1a1a"
     L = dress.L
-    hs = np.linspace(L.waist - belt.width / 2, L.waist + belt.width / 2, 6)
+    hs = np.linspace(L.waist - w / 2, L.waist + w / 2, 6)
     phi = np.linspace(0, 2 * np.pi, N_PHI_DRESS, endpoint=False)
     r = dress.r(phi, np.full_like(phi, L.waist)) + 0.35
     z0 = dress.body.z_off(L.waist)
     pos = np.stack([np.stack([r * np.cos(phi), np.full_like(phi, h), z0 + r * np.sin(phi)], 1) for h in hs])
-    return Mesh("belt", belt.color, pos.reshape(-1, 3), _grid_faces(len(hs), N_PHI_DRESS), roughness=0.6)
+    return Mesh("belt", color, pos.reshape(-1, 3), _grid_faces(len(hs), N_PHI_DRESS), roughness=0.6)
+
+
+def boundary_loops(mesh: Mesh, min_height: float) -> list[np.ndarray]:
+    """Closed boundary loops of a mesh above `min_height` (neckline, armholes).
+
+    Returned as point arrays pushed 0.2 cm outwards along the vertex normals
+    and lightly smoothed — the path for piping (Paspel).
+    """
+    # weld coincident vertices (the UV seam column) so the side seam is interior
+    q = np.round(mesh.positions / 1e-4).astype(np.int64)
+    _, canon_of_unique, inverse = np.unique(q, axis=0, return_index=True, return_inverse=True)
+    canon = canon_of_unique[inverse.ravel()]
+    f = canon[mesh.faces]
+    f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    edges = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+    key = np.sort(edges, axis=1)
+    uniq, counts = np.unique(key, axis=0, return_counts=True)
+    bnd = uniq[counts == 1]
+    nbr: dict[int, list[int]] = {}
+    for a, b in bnd:
+        nbr.setdefault(int(a), []).append(int(b))
+        nbr.setdefault(int(b), []).append(int(a))
+    seen: set[int] = set()
+    loops = []
+    for start in list(nbr):
+        if start in seen:
+            continue
+        loop, prev, cur = [start], None, start
+        seen.add(start)
+        while True:
+            nxt = [n for n in nbr[cur] if n != prev and (n not in seen or (n == start and len(loop) > 2))]
+            if not nxt:
+                break
+            n = nxt[0]
+            if n == start:
+                break
+            loop.append(n)
+            seen.add(n)
+            prev, cur = cur, n
+        if len(loop) < 12:
+            continue
+        idx = np.array(loop)
+        pts = mesh.positions[idx]
+        if pts[:, 1].min() < min_height:
+            continue
+        if mesh.normals is not None:
+            pts = pts + 0.2 * mesh.normals[idx]
+        sm = (np.roll(pts, 1, axis=0) + 2 * pts + np.roll(pts, -1, axis=0)) / 4.0
+        loops.append(sm)
+    return loops
 
 
 def build(pattern: Pattern) -> tuple[list[Mesh], dict]:

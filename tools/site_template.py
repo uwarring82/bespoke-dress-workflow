@@ -81,6 +81,7 @@ def render_index(cards: list[dict]) -> str:
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maßkleid – Arbeitsablauf</title>
+<link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,500;0,700;1,500&family=Figtree:wght@400;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
@@ -124,12 +125,14 @@ html{{scroll-padding-top:72px}}
 .go a.pri{{background:var(--red);border-color:var(--red);color:#fff}}
 :focus-visible{{outline:3px solid var(--red);outline-offset:2px}}
 .sample{{font-size:13px;color:var(--mute);margin-top:14px}}
+.cta{{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;padding:12px 20px;border-radius:8px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}}
 @media(max-width:700px){{.envs{{grid-template-columns:minmax(0,1fr)}}}}
 </style>
-<div class="bar"><b>dresswork</b><a href="#modelle">Modelle</a><a href="#ablauf">Ablauf</a><a href="#vergleich">Vergleich</a><a href="#pruefungen">Prüfungen</a><a href="#stand">Stand</a></div>
+<div class="bar"><b>dresswork</b><a href="konfigurator.html"><strong>Konfigurator</strong></a><a href="#modelle">Modelle</a><a href="#ablauf">Ablauf</a><a href="#vergleich">Vergleich</a><a href="#pruefungen">Prüfungen</a><a href="#stand">Stand</a></div>
 <section class="band hero" id="modelle"><div class="wrap">
   <h1>Ein Kleid, reproduzierbar gebaut</h1>
   <p class="lede">Von Körpermaßen über einen parametrischen Schnitt zur 3D-Vorschau und zur Übergabemappe für das Atelier. Jede Anprobe fließt als Korrektur in die Vorgaben zurück, sodass sich das fertige Kleid aus dem Repository neu erzeugen lässt.</p>
+  <a class="cta" href="konfigurator.html">Farben, Zubehör und Monogramm wählen →</a>
   <div class="envs">{''.join(model_cards)}
   </div>
   <p class="sample">Gezeigt mit Beispielmaßen (etwa Damengröße 38), nicht mit echten Körpermaßen.</p>

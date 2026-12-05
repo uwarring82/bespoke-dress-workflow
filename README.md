@@ -50,6 +50,16 @@ open private/build/new-look/preview.html
 Optional PNG views of the render: `pip install -e .[snapshot]`, then
 `dresswork snapshot build/new-look/preview.html`.
 
+## Configurator and project site
+
+`python tools/build_site.py` (after `make reference` and
+`python tools/render_snapshots.py`) assembles a static site: overview, 3D
+previews, pattern sheets, tech packs and a **configurator** with colour wheels
+for fabric, belt, bow and piping, the family monogram W with yarn colours, and a
+final step that stores the selection (`dresswork/selection/v1`) and renders
+detail stills. The site only ever uses example measurements; the exporter
+refuses files under `private/`.
+
 ## Outputs (per build)
 
 | file | content |

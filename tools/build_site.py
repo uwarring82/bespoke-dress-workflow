@@ -123,6 +123,12 @@ def main() -> int:
 
     from site_template import render_index  # local module next to this script
     (SITE / "index.html").write_text(render_index(cards), encoding="utf-8")
+    thumb = ROOT / "viewer" / "thumb.png"
+    if thumb.exists():
+        shutil.copy(thumb, SITE / "thumb.png")
+    import export_configurator  # geometry + page for the configurator
+    sys.argv = [sys.argv[0], "--site", str(SITE)]
+    export_configurator.main()
     print(f"site -> {SITE}")
     return 0
 
