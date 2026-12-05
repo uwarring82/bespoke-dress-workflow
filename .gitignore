@@ -11,3 +11,6 @@ __pycache__/
 .venv/
 *.blend1
 .DS_Store
+
+# Generated project site (tools/build_site.py)
+site/
