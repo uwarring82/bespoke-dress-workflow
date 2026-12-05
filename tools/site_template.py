@@ -47,7 +47,7 @@ def render_index(cards: list[dict]) -> str:
     <article class="env">
       <header><span class="tag">{e(c['label'])}</span><span class="sw" style="background:{f['_color']}"></span></header>
       <div class="pic" data-key="{k}">
-        <img src="render/{k}-three.webp" alt="3D-Vorschau {e(c['short'])}, Ansicht schräg vorne" width="975" height="1112">
+        <img src="render/{k}-three.webp" alt="3D-Vorschau {e(c['short'])}, Ansicht schräg vorne">
       </div>
       <div class="flip" role="group" aria-label="Ansicht {e(c['short'])}">
         <button aria-pressed="true" data-key="{k}" data-v="three">Vorne</button>
@@ -114,8 +114,8 @@ html{{scroll-padding-top:72px}}
 .env header{{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:10px}}
 .tag{{font-weight:700;color:var(--red);font-size:14px}}
 .sw{{width:22px;height:22px;border-radius:50%;border:1px solid var(--line)}}
-.pic{{background:#fff;border-radius:3px;margin:14px 0 8px;aspect-ratio:4/4.4;display:grid;place-items:center;overflow:hidden}}
-.pic img{{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:opacity .25s}}
+.pic{{background:#fff;border-radius:3px;margin:14px 0 8px;aspect-ratio:4/4.4;overflow:hidden}}
+.pic img{{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .25s}}
 .flip{{display:flex;gap:6px;justify-content:center;margin-bottom:10px}}
 .flip button,.go a{{font:600 14px Figtree,sans-serif;min-height:44px;padding:10px 14px;border-radius:6px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}}
 .flip button[aria-pressed=true]{{background:var(--navy);color:var(--bg)}}
