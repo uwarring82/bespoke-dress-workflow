@@ -1,0 +1,20 @@
+# Fitting log (Anprobe-Protokoll). Copy to private/fittings/YYYY-MM-DD-<stage>.yaml.
+# Every correction that changes geometry must end up as an `adjustments` entry
+# in the measurements file (body measures) or as an ease change in the design,
+# followed by a rebuild — so the final garment is reproducible from the repo.
+schema: dresswork/fitting/v1
+date: YYYY-MM-DD
+stage: toile            # toile (Nessel) | fitting-1 | fitting-2 | final
+garment_build: <commit or manifest sha of the build that was fitted>
+atelier: <name>
+corrections:
+  - where: Taille, Seitennaht
+    observation: zu weit, Stoff wirft Falten
+    amount_cm: -1.0
+    maps_to: {file: measurements, key: adjustments.waist, value: -1.0}
+  - where: Rückenlänge
+    observation: Taillennaht sitzt 1 cm zu tief
+    amount_cm: -1.0
+    maps_to: {file: measurements, key: adjustments.back_length, value: -1.0}
+photos: []              # paths under private/, never committed
+decision: rebuild       # rebuild | accept | escalate

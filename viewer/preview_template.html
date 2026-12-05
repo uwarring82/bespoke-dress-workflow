@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ — Vorschau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1a1a1a; --sea:#2c5f7c; --signal:#c0392b; --stone:#6b6b6b; --parchment:#f5f0e8; }
+  html, body { margin:0; height:100%; background:var(--parchment); color:var(--ink); overflow:hidden; }
+  #stage { position:fixed; inset:0; touch-action:none; }
+  .panel { position:fixed; left:16px; top:16px; max-width:min(360px, calc(100vw - 32px));
+           background:rgba(245,240,232,.92); border:1px solid rgba(26,26,26,.12); border-radius:10px;
+           padding:14px 16px; font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:12px; line-height:1.5; }
+  h1 { font-family:"Crimson Pro", Georgia, serif; font-weight:600; font-size:22px; line-height:1.15; margin:0 0 6px; }
+  .sub { color:var(--stone); margin-bottom:10px; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; margin:0 0 10px; }
+  dt { color:var(--stone); } dd { margin:0; }
+  .swatch { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:4px; border:1px solid rgba(0,0,0,.2); }
+  .row { display:flex; flex-wrap:wrap; gap:6px; }
+  button { font:inherit; font-size:11px; padding:5px 9px; border-radius:6px; border:1px solid var(--sea);
+           background:transparent; color:var(--sea); cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--sea); color:var(--parchment); }
+  .note { position:fixed; right:16px; bottom:12px; font-family:"IBM Plex Mono", monospace; font-size:10px; color:var(--stone); text-align:right; }
+  @media (max-width:600px){ .panel{ font-size:11px; padding:10px 12px } h1{ font-size:18px } dl{ display:none } }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="panel">
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <dl id="facts"></dl>
+  <div class="row">
+    <button data-view="front">Vorne</button>
+    <button data-view="side">Seite</button>
+    <button data-view="back">Hinten</button>
+    <button id="spin" aria-pressed="false">Drehen</button>
+    <button id="form" aria-pressed="true">Büste</button>
+    <button id="wire" aria-pressed="false">Gitter</button>
+  </div>
+</div>
+<div class="note" id="note"></div>
+<script>/*__THREE__*/</script>
+<script>
+const DATA = "__DATA__";
+const meta = DATA.meta;
+document.getElementById("title").textContent = meta.title;
+document.getElementById("sub").textContent = meta.subtitle;
+const facts = document.getElementById("facts");
+for (const [k, v] of meta.facts) {
+  const dt = document.createElement("dt"); dt.textContent = k;
+  const dd = document.createElement("dd");
+  if (k === "Stoff") { const s = document.createElement("span"); s.className = "swatch"; s.style.background = meta.fabric_color; dd.appendChild(s); }
+  dd.appendChild(document.createTextNode(v));
+  facts.append(dt, dd);
+}
+document.getElementById("note").textContent = meta.footer;
+
+function decode(b64, Type) {
+  const bin = atob(b64); const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return new Type(buf.buffer);
+}
+
+const canvas = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#f5f0e8");
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 2000);
+
+scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8070, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(120, 260, 220); scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfe8ff, 0.7); rim.position.set(-200, 160, -180); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xfff2e0, 0.35); fill.position.set(-160, 60, 200); scene.add(fill);
+
+const floor = new THREE.Mesh(new THREE.CircleGeometry(90, 64),
+  new THREE.MeshStandardMaterial({ color: 0xe9e1d3, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.1; scene.add(floor);
+
+const groups = {};
+for (const m of DATA.meshes) {
+  const f32 = decode(m.positions_f32, Float32Array);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(f32, 3));
+  geo.setIndex(new THREE.BufferAttribute(decode(m.indices_u32, Uint32Array), 1));
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(m.color), roughness: m.roughness,
+    metalness: 0, side: THREE.DoubleSide, transparent: m.opacity < 1, opacity: m.opacity });
+  const mesh = new THREE.Mesh(geo, mat);
+  scene.add(mesh); groups[m.name] = mesh;
+}
+
+// minimal orbit controls (no external dependency)
+const target = new THREE.Vector3(0, meta.target_y, 0);
+let az = 0.35, el = 0.08, dist = meta.distance, spin = false;
+function place() {
+  camera.position.set(target.x + dist * Math.cos(el) * Math.sin(az), target.y + dist * Math.sin(el),
+                      target.z + dist * Math.cos(el) * Math.cos(az));
+  camera.lookAt(target);
+}
+let drag = null;
+canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e => {
+  if (!drag) return;
+  az -= (e.clientX - drag.x) * 0.008; el = Math.max(-0.4, Math.min(1.2, el + (e.clientY - drag.y) * 0.006));
+  drag = { x: e.clientX, y: e.clientY }; place();
+});
+canvas.addEventListener("pointerup", () => drag = null);
+canvas.addEventListener("wheel", e => { dist = Math.max(80, Math.min(900, dist * (1 + Math.sign(e.deltaY) * 0.08))); place(); e.preventDefault(); }, { passive: false });
+
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+  az = { front: 0, side: Math.PI / 2, back: Math.PI }[b.dataset.view]; el = 0.08; place();
+}));
+const toggle = (id, fn) => { const b = document.getElementById(id); b.addEventListener("click", () => {
+  const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); fn(on); }); };
+toggle("spin", on => spin = on);
+toggle("form", on => { for (const n of ["form", "stand"]) if (groups[n]) groups[n].visible = on; });
+toggle("wire", on => { for (const g of Object.values(groups)) g.material.wireframe = on; });
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  target.x = w > 700 ? -meta.distance * 0.06 : 0; place();
+}
+window.addEventListener("resize", resize); resize();
+const params = new URLSearchParams(location.search);
+if (params.has("view")) { az = { front: 0, side: Math.PI / 2, back: Math.PI, three: 0.6 }[params.get("view")] ?? az; place(); }
+(function loop() { if (spin) { az += 0.004; place(); } renderer.render(scene, camera); requestAnimationFrame(loop); })();
+window.__ready = true;
+</script>
+</body>
+</html>

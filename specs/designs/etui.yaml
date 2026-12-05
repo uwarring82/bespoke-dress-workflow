@@ -1,0 +1,30 @@
+# Reference case B: early-1960s sheath (Etuikleid) — fitted bodice with waist
+# seam, pencil skirt to just below the knee, high wide boat neck, sleeveless.
+schema: dresswork/design/v1
+name: etui
+title: Etuikleid mit U-Boot-Ausschnitt und Bleistiftrock
+fabric: ../fabrics/wool-crepe.yaml
+bodice:
+  neckline:
+    style: bateau
+    widen: 4.0
+    front_depth: 4.5
+    back_depth: 5.0
+  armhole_cut_in: 2.0
+  ease:
+    bust: 5.0
+    waist: 3.0
+skirt:
+  style: pencil
+  length: 62.0
+  ease_hip: 4.0
+  hem_taper: 2.0        # per side seam and panel at the hem [cm]
+  petticoat: false
+belt: null
+closure: Nahtverdeckter Reißverschluss in der hinteren Mitte (ca. 55 cm); Gehschlitz hintere Mitte 18 cm
+lining: Komplett gefüttert (Viskose-Futter)
+seam_allowance: 1.5
+hem_allowance: 4.0
+notes:
+  - Bleistiftrock: Gehschlitz oder Kellerfalte hinten, sonst Schrittweite zu gering.
+  - Abnäher Rock mit Abnähern Oberteil fluchten lassen.

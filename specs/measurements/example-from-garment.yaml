@@ -1,0 +1,17 @@
+# "Surprise mode": measurements estimated from a well-fitting garment of the
+# wearer, measured lying flat (widths doubled). See docs/measuring.md.
+# Missing body measurements are filled from an approximate size table by bust.
+schema: dresswork/measurements/v1
+label: example-from-garment
+mode: garment
+units: cm
+garment:
+  fit: fitted           # fitted | regular — sets how much ease is subtracted
+  bust: 94.0            # 2 x flat width 2.5 cm below the armhole
+  waist: 75.0           # 2 x flat width at the narrowest point
+  hip: 102.0            # 2 x flat width 20 cm below the waist
+  back_length: 41.5     # garment CB neck seam to waist seam
+  shoulder_length: 12.2 # garment shoulder seam, neck to armhole
+overrides:
+  height: 170           # anything known directly wins over estimates
+adjustments: {}

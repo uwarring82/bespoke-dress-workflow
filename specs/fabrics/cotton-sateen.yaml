@@ -1,0 +1,10 @@
+schema: dresswork/fabric/v1
+name: Baumwollsatin
+composition: 97 % Baumwolle, 3 % Elasthan
+weight_gsm: 180
+width_cm: 145
+stiffness: 0.6        # drape proxy, 0 = fluid (silk crepe) … 1 = stiff (taffeta)
+stretch: 0.03
+directional: false    # true for nap/one-way prints
+color: "#a3272f"
+notes: Hält die Form eines Tellerrocks gut; leichter Glanz.
