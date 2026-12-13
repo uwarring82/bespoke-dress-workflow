@@ -41,3 +41,24 @@ source is attributed in the PDF, YAML and `docs/chelsea.md`. The previous
 illustrative body guesses were replaced by one published Chelsea specimen.
 Physical fitting is still unverified. Automated geometry/print checks and a
 separate construction review do not substitute for sewing a trial garment.
+
+## Chelsea photograph review (2026-12-13)
+
+OpenAI-assisted work compared the supplied front/back photographs with the
+existing pattern, documented projected estimates, and prepared an A4 fitting
+worksheet and machine-readable review. An AI-generated cream knit visualization
+illustrates the design; it is not a pattern, an exact construction reproduction
+or evidence of fit. Original photographs are not published. No direct girths,
+fabric behavior or physical fit were verified. The reference pattern is
+preserved; see [the comparison and its limits](chelsea-photo-fit.md).
+
+## Chelsea website publication (2026-12-13)
+
+OpenAI-assisted work added the German [visitor comparison and sources](chelsea-winter-look.md),
+integrated the concept and downloads into the atelier, and converted the full
+documentation into linked HTML. A separate review checked source distinctions,
+fit qualifications, privacy and the preservation of the reference. The PDF now
+links to durable published pages. Automated checks cover missing assets and
+links, download bytes, desktop/mobile layouts, calibrated PDF geometry and
+reproducibility; these checks do not establish physical fit. Direct measurements
+and fitting remain deferred in issue #1.

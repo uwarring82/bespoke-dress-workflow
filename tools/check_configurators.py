@@ -102,6 +102,42 @@ async def chelsea(page, base):
     print("  Preset, colour, back view, and downloaded JSON passed.", flush=True)
 
 
+async def publication(page, base):
+    """Check the actual published navigation, images, downloads and narrow layout."""
+    review = json.loads((ROOT / "specs/dolls/chelsea-photo-review-2026-12-13.json").read_text())
+    source_urls = {value for source in review["external_sources"] for key, value in source.items()
+                   if key in {"url", "additional_url", "image_url"}}
+    for width in (1100, 390, 320):
+        await page.set_viewport_size({"width": width, "height": 840})
+        await page.goto(base + "chelsea.html", wait_until="domcontentloaded")
+        await page.wait_for_function("() => { const i = document.querySelector('#knit-preview'); return i.complete && i.naturalWidth === 1536; }")
+        await expect(page.locator("figcaption")).to_contain_text("KI-generiertes Konzept")
+        await expect(page.locator("figcaption")).to_contain_text("Passform ungeprüft")
+        await expect(page.locator("#fitting-checklist")).to_have_attribute("href", review["pending_issue"])
+        assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Atelier overflows at {width}px"
+        await page.screenshot(path=OUTPUT / f"chelsea-atelier-{width}.png", full_page=True)
+        if width == 1100:
+            pdf = await download(page, "#fit-worksheet", "chelsea-photo-fit-a4.pdf")
+            assert pdf.read_bytes() == (ROOT / "examples/chelsea-photo-fit-a4.pdf").read_bytes()
+            record = await download(page, "#photo-review", "chelsea-photo-review-2026-12-13.json")
+            assert json.loads(record.read_text()) == review
+        await page.locator("#photo-comparison").click()
+        await expect(page).to_have_url(base + "chelsea-fotovergleich.html")
+        await expect(page.locator("html")).to_have_attribute("lang", "de")
+        await expect(page.locator("h1")).to_contain_text("Fotovergleich")
+        await page.wait_for_function("() => [...document.images].every(i => i.complete && i.naturalWidth > 0)")
+        assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Comparison overflows at {width}px"
+        links = set(await page.locator("a").evaluate_all("links => links.map(a => a.href)"))
+        assert source_urls <= links, f"Missing source citations: {source_urls - links}"
+        await page.screenshot(path=OUTPUT / f"chelsea-comparison-{width}.png", full_page=True)
+        await page.get_by_role("link", name="vollständigen Quellenprüfung (Englisch)").click()
+        await expect(page).to_have_url(base + "docs/chelsea-sizing-sources.html")
+        await expect(page.locator("h1")).to_contain_text("manufacturer and independent sources")
+        await page.get_by_role("link", name="Chelsea-Atelier", exact=True).click()
+        await expect(page).to_have_url(base + "chelsea.html")
+    print("  Publication image, citations, PDF/JSON downloads and navigation passed at 1100/390/320 px.", flush=True)
+
+
 async def adult(page, base):
     await page.goto(base + "konfigurator.html", wait_until="domcontentloaded")
     await page.wait_for_function("() => window.__konfig?.ready()", timeout=60000)
@@ -135,10 +171,10 @@ async def adult(page, base):
         print(f"  Six views, selected-colour JSON, and decoded JPEG {image.size} passed.", flush=True)
 
 
-async def check(base):
+async def check(base, chrome=None):
     OUTPUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as playwright:
-        browser = await playwright.chromium.launch(headless=True, args=[
+        browser = await playwright.chromium.launch(headless=True, executable_path=chrome, args=[
             "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"
         ])
         context = await browser.new_context(viewport={"width": 1100, "height": 800},
@@ -146,9 +182,10 @@ async def check(base):
         context.set_default_timeout(30000)
         try:
             # Close each view before opening the next, keeping software GPU load modest.
-            for name, scenario in [("chelsea", chelsea), ("adult", adult)]:
-                print(f"Checking {name} configurator...", flush=True)
+            for name, scenario in [("publication", publication), ("chelsea", chelsea), ("adult", adult)]:
+                print(f"Checking {name}...", flush=True)
                 page = await context.new_page()
+                await page.set_viewport_size({"width": 1100, "height": 800})
                 errors = []
                 watch_errors(page, base, errors)
                 try:
@@ -166,18 +203,19 @@ async def check(base):
         finally:
             await context.close()
             await browser.close()
-    print("Both real WebGL configurators and all three native downloads passed.", flush=True)
+    print("Publication checks, both real WebGL configurators and all five native downloads passed.", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path, default=ROOT / "site")
+    parser.add_argument("--chrome", help="Use an installed Chromium binary instead of Playwright's download")
     args = parser.parse_args()
     site = args.site.resolve()
     if not all((site / name).is_file() for name in ("chelsea.html", "konfigurator.html")):
         parser.error("built configurators are missing; run tools/build_site.py first")
     with serve(site) as base:
-        asyncio.run(check(base))
+        asyncio.run(check(base, args.chrome))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3 @@
+# PDF xref records contain significant trailing spaces; review generated PDFs
+# as binary artifacts and verify them through the reproducible builder/tests.
+*.pdf binary

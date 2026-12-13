@@ -2,13 +2,14 @@ name: Publish configurator
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 jobs:
   build:
@@ -23,21 +24,26 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tools/render_snapshots.py
       - run: python tools/build_site.py
+      - name: Check published assets, links and evidence records
+        run: python tools/check_publication.py
       - name: Check real 3D configurators and native downloads
         run: python tools/check_configurators.py
         timeout-minutes: 6
-      - name: Keep browser failure diagnostics
-        if: failure()
+      - name: Keep browser check evidence and failure diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: configurator-browser-checks
           path: build/browser-checks
           if-no-files-found: ignore
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: site
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

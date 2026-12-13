@@ -10,13 +10,18 @@ The site shows example measurements only. Never build it from private/.
 from __future__ import annotations
 
 import html
+import hashlib
 import json
+import posixpath
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 import markdown
+from markdown.extensions import Extension
+from markdown.treeprocessors import Treeprocessor
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
@@ -25,6 +30,29 @@ DESIGNS = [
     ("new-look", "Modell A", "New-Look", "Tailliertes Oberteil, ganzer Tellerrock über Petticoat, Gürtel"),
     ("etui", "Modell B", "Etui", "Tailliertes Oberteil, Bleistiftrock bis unters Knie"),
 ]
+
+# Repository paths are deliberately mapped to public URLs. Never copy a Markdown
+# link unchanged and hope the corresponding repository directory exists on Pages.
+CHELSEA_DOCUMENTS = {
+    "docs/chelsea-winter-look.md": ("chelsea-fotovergleich.html", "Chelsea · Fotovergleich und Quellen", "de"),
+    "docs/chelsea-photo-fit.md": ("docs/chelsea-photo-fit.html", "Chelsea · Photo-informed fit review", "en"),
+    "docs/chelsea-sizing-sources.md": ("docs/chelsea-sizing-sources.html", "Chelsea · Sizing sources", "en"),
+    "docs/chelsea.md": ("docs/chelsea.html", "Chelsea · Reference sewing guide", "en"),
+    "docs/ai-contribution.md": ("docs/ai-contribution.html", "AI contribution", "en"),
+}
+CHELSEA_ASSETS = {
+    "examples/chelsea-photo-knit-preview.png": "render/chelsea-photo-knit-preview.png",
+    "examples/chelsea-photo-fit-a4.pdf": "pattern/chelsea-photo-fit-a4.pdf",
+    "specs/dolls/chelsea-photo-review-2026-12-13.json": "data/chelsea-photo-review-2026-12-13.json",
+}
+PUBLIC_PATHS = {
+    **{source: target for source, (target, *_rest) in CHELSEA_DOCUMENTS.items()},
+    **CHELSEA_ASSETS,
+    "viewer/chelsea.html": "chelsea.html",
+    "examples/chelsea-winter-top-a4.pdf": "pattern/chelsea-winter-top.pdf",
+    "examples/chelsea-winter-top.svg": "pattern/chelsea-winter-top.svg",
+    "examples/chelsea-winter-top-checks.json": "pattern/chelsea-winter-top.json",
+}
 
 SUB_CSS = """
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151d);--ink:light-dark(#1b1e27,#eceae4);
@@ -46,6 +74,13 @@ td:not(:first-child){font-variant-numeric:tabular-nums}
 blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--red);color:var(--mute)}
 code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
 .scroll{overflow-x:auto}
+main{margin-inline:auto}
+p,li,figcaption{overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto;border-radius:8px}
+figure{margin:24px 0}figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+pre{overflow-x:auto;padding:14px;background:var(--line);border-radius:6px}
+.top a{min-height:44px;display:inline-flex;align-items:center}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(max-width:600px){table{font-size:13px}}
 """
 
@@ -54,14 +89,75 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          'family=Figtree:wght@400;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">')
 
 
-def subpage(title: str, body: str, links: str) -> str:
+def subpage(title: str, body: str, links: str, *, home: str = "../index.html", lang: str = "de") -> str:
     return f"""<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>{FONTS}<style>{SUB_CSS}</style></head>
-<body><nav class="top"><a href="../index.html">← Übersicht</a>{links}</nav>
+<body><nav class="top" aria-label="Seitennavigation"><a href="{home}">← Übersicht</a>{links}</nav>
 <main>{body}</main></body></html>
 """
+
+
+def public_link(value: str, source: str, destination: str) -> str:
+    """Resolve repository-relative links, retaining their query and fragment."""
+    parsed = urlsplit(value)
+    if parsed.scheme or parsed.netloc or not parsed.path:
+        return value
+    repository_path = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(parsed.path)))
+    if repository_path not in PUBLIC_PATHS:
+        raise ValueError(f"Unpublished local link in {source}: {value}")
+    relative = posixpath.relpath(PUBLIC_PATHS[repository_path], posixpath.dirname(destination) or ".")
+    return urlunsplit(("", "", relative, parsed.query, parsed.fragment))
+
+
+class PublicLinks(Extension):
+    def __init__(self, source: str, destination: str):
+        self.source, self.destination = source, destination
+        super().__init__()
+
+    def extendMarkdown(self, md):
+        source, destination = self.source, self.destination
+
+        class RewriteLinks(Treeprocessor):
+            def run(self, root):
+                for element in root.iter():
+                    for attribute in ("href", "src"):
+                        if attribute in element.attrib:
+                            element.set(attribute, public_link(element.get(attribute), source, destination))
+                return root
+
+        md.treeprocessors.register(RewriteLinks(md), "public-links", 5)
+
+
+def document_page(source: str, destination: str, title: str, lang: str) -> str:
+    body = markdown.markdown((ROOT / source).read_text(encoding="utf-8"),
+                             extensions=["tables", "fenced_code", "toc", PublicLinks(source, destination)])
+    body = body.replace("<table>", '<div class="scroll" tabindex="0" role="region" aria-label="Vergleichstabelle"><table>').replace("</table>", "</table></div>")
+    prefix = posixpath.relpath(".", posixpath.dirname(destination) or ".") + "/"
+    links = (f'<a href="{prefix}chelsea.html">Chelsea-Atelier</a>'
+             f'<a href="{prefix}chelsea-fotovergleich.html">Fotovergleich &amp; Quellen</a>')
+    return subpage(title, body, links, home=prefix + "index.html", lang=lang)
+
+
+def publish_chelsea_documents() -> None:
+    """Publish the reviewed assets and readable documents, with no private inputs."""
+    for source, destination in CHELSEA_ASSETS.items():
+        target = SITE / destination
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / source, target)
+    for source, (destination, title, lang) in CHELSEA_DOCUMENTS.items():
+        target = SITE / destination
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(document_page(source, destination, title, lang), encoding="utf-8")
+
+
+def publication_manifest() -> None:
+    paths = sorted(set(PUBLIC_PATHS.values()))
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    manifest = {"schema": "dresswork/publication/v1", "commit": revision,
+                "files": {path: hashlib.sha256((SITE / path).read_bytes()).hexdigest() for path in paths}}
+    (SITE / "publication.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def techpack_page(key: str, label: str) -> str:
@@ -145,6 +241,14 @@ def main() -> int:
         cwd=ROOT,
         check=True,
     )
+    # Rebuild from authenticated inputs; reject a stale checked-in worksheet.
+    from chelsea_photo_fit import make_pdf
+    worksheet = SITE / "pattern" / "chelsea-photo-fit-a4.pdf"
+    make_pdf(ROOT / "specs/dolls/chelsea-photo-review-2026-12-13.json", worksheet)
+    if worksheet.read_bytes() != (ROOT / "examples/chelsea-photo-fit-a4.pdf").read_bytes():
+        raise ValueError("Stale Chelsea worksheet: run python tools/chelsea_photo_fit.py")
+    publish_chelsea_documents()
+    publication_manifest()
     shutil.copy(ROOT / "viewer" / "vendor" / "LICENSE-three.txt", SITE / "vendor" / "LICENSE-three.txt")
     (SITE / ".nojekyll").touch()
     print(f"site -> {SITE}")
