@@ -19,6 +19,10 @@ selection JSON. The local build instructions include those image dependencies.
 
 The existing 65 Python tests pass. The Pages workflow runs the test suite,
 reference builds, Chromium image rendering and site assembly before deployment.
+It also exercises both real WebGL configurators, size/colour selection, all six
+adult detail images, and the three native JSON/JPEG downloads. This check uses
+software WebGL in Chromium; the chat browser has WebGL disabled, where Chelsea's
+2D fallback, controls and JSON download were verified separately.
 The separate history workflow checks the archived commit and ancestry without
 write permission.
 

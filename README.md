@@ -143,6 +143,8 @@ python -m http.server 8000 --directory site
 
 On Linux, use `python -m playwright install --with-deps chromium` when Chromium's
 system libraries are missing. The Pages workflow installs these automatically.
+Run `python tools/check_configurators.py` after building the site to exercise
+both real WebGL views and their native downloads, as the deployment does.
 
 Each site build regenerates the Chelsea reference SVG, printable PDF with
 illustrated guide, and measurement/seam summary from the current YAML.

@@ -23,6 +23,16 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tools/render_snapshots.py
       - run: python tools/build_site.py
+      - name: Check real 3D configurators and native downloads
+        run: python tools/check_configurators.py
+        timeout-minutes: 6
+      - name: Keep browser failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: configurator-browser-checks
+          path: build/browser-checks
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
