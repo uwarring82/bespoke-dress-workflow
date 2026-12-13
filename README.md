@@ -1,0 +1,157 @@
+# bespoke-dress-workflow
+
+[Visitor site](https://uwarring82.github.io/bespoke-dress-workflow/) · [Chelsea atelier](https://uwarring82.github.io/bespoke-dress-workflow/chelsea.html) · [A4 sewing guide](examples/chelsea-winter-top-a4.pdf)
+
+Reproducible workflow for one-off, made-to-measure garments: from body
+measurements and a design spec to a parametric pattern, a 3D pre-render and a
+hand-over pack for a professional atelier — with every fitting correction fed
+back into the specs so the final garment can be rebuilt from the repository.
+
+First case: a 1950s/60s day dress in two parametric silhouettes, sharing one
+bodice block.
+
+| `new-look` | `etui` |
+|---|---|
+| fitted bodice, full circle skirt over petticoat, boat neck, belt | fitted bodice, pencil skirt, high boat neck |
+
+> **Status:** public prototype. Pattern = simplified, transparent block for
+> communication with the atelier, not a professional drafting system. Render =
+> parametric drape model, not a cloth simulation (Blender stage scaffolded,
+> not yet run). See [docs/ai-contribution.md](docs/ai-contribution.md).
+
+## Pipeline
+
+```
+specs/measurements/*.yaml ─┐
+specs/designs/*.yaml ──────┼─► pattern (bodice block + skirt) ─► seam checks
+specs/fabrics/*.yaml ──────┘        │                │
+                                    ▼                ▼
+                         pattern.svg (1:1)   3D model ─► preview.html (offline, three.js)
+                         fabric estimate        │    └─► model.obj ─► blender/ (cloth render, later)
+                                    ▼           ▼
+                              techpack.md (German, for the atelier) + manifest.json
+                                    │
+                        fittings ─► adjustments in specs ─► rebuild
+```
+
+## Quick start
+
+```bash
+pip install -e '.[dev,print]'
+make reference          # builds both silhouettes for the example size-38 set
+make test
+
+# your own measurements stay out of git:
+cp specs/measurements/example-from-garment.yaml private/measurements.yaml
+dresswork check private/measurements.yaml
+dresswork build --design specs/designs/new-look.yaml \
+                --measurements private/measurements.yaml --out private/build/new-look
+open private/build/new-look/preview.html
+```
+
+Optional PNG views of the render: `pip install -e .[snapshot]`, then
+`dresswork snapshot build/new-look/preview.html`.
+
+## Configurator and project site
+
+`python tools/build_site.py` (after `make reference` and
+`python tools/render_snapshots.py`) assembles a static site: overview, 3D
+previews, pattern sheets, tech packs and a **configurator** with colour wheels
+for fabric, belt, bow and piping, the family monogram W with yarn colours, and a
+final step that stores the selection (`dresswork/selection/v1`) and renders
+detail stills. The site only ever uses example measurements; the exporter
+refuses files under `private/`.
+
+## Outputs (per build)
+
+| file | content |
+|---|---|
+| `preview.html` | self-contained 3D pre-render (rotate, front/side/back, form on/off) |
+| `pattern.svg` | pattern sheet 1:1 in mm, seam + cut lines, darts, grain, fold, 10 cm test square |
+| `techpack.md` | German hand-over: silhouette, measurements + ease, fabric, pieces, checks, fitting plan, open questions |
+| `model.obj` | geometry for the Blender stage |
+| `summary.json` | machine-readable seam lengths, checks, model levels |
+| `manifest.json` | input/output SHA-256, version, commit — provenance of the build |
+
+All outputs except `manifest.json` are deterministic: the same specs and commit
+give byte-identical files (tested).
+
+## Repository map
+
+```
+specs/          measurements (example only), designs, fabrics, fitting-log template
+src/dresswork/  measurements · spec · pattern/ (bodice, skirt, layout) · model3d · exports · build · cli
+viewer/         preview template + vendored three.js r160 (MIT)
+blender/        cloth-render stage (scaffold)
+docs/           workflow, measuring guide, Blender stage, AI contribution
+lab-notes/      dated decisions
+private/        git-ignored: real measurements, builds, fitting photos
+```
+
+## Workflow
+
+The full stage-by-stage process (brief → measurements → design → build →
+review → atelier → toile → fittings → final) is in
+[docs/workflow.md](docs/workflow.md). Measuring from a garment for a surprise
+gift: [docs/measuring.md](docs/measuring.md).
+
+## Licence
+
+Project licensing has not yet been selected. Publication does not assign a new licence to the original project code.
+Vendored three.js: MIT, see `viewer/vendor/LICENSE-three.txt`.
+
+## Experimental doll garments
+
+The Chelsea winter top uses a separate millimetre-scale profile, not a scaled
+adult dress. The first design is a plain warm off-white (`#F3EFE4`) stretch-knit
+long-sleeved top with a full back opening and straight sleeves. Its current
+reference is one **139 mm Chelsea specimen measured by Chelly Wood**, with a
+67 mm chest; it is not a measurement of the target doll. The draft's allowances
+and ease are explicit in the [measurement profile](specs/dolls/chelsea.yaml).
+Generate the A4 pattern and illustrated sewing guide:
+
+```bash
+pip install -e '.[print]'
+python tools/doll_top.py \
+  --out build/chelsea/pattern.svg \
+  --pdf build/chelsea/pattern-and-guide.pdf \
+  --summary build/chelsea/summary.json
+```
+
+The PDF's first page contains all pattern templates at 1:1 on A4 (210 × 297 mm);
+the following pages illustrate assembly. Print at **100% / actual size**, with
+page fitting disabled, and measure the **50 mm square and 100 mm line** before
+cutting. Confirm the doll's chest, hips, sleeve length and hand passage, then sew
+a test in the intended knit. Advertised height alone is not a sewing size.
+See [the handoff, sources and fit limitations](docs/chelsea.md).
+
+### Public configurator (GitHub Pages)
+
+The Pages workflow builds the public reference examples and deploys `site/` on
+pushes to `main`. In GitHub repository Settings → Pages, select GitHub Actions
+as the source. Locally:
+
+```bash
+pip install -e '.[dev,print]' markdown
+make reference
+python tools/build_site.py
+python -m http.server 8000 --directory site
+```
+
+Each site build regenerates the Chelsea reference SVG, printable PDF with
+illustrated guide, and measurement/seam summary from the current YAML.
+The Chelsea atelier supports two provisional size presets, individual
+height/chest/arm controls, color selection and JSON export. Its 3D view is a
+geometric preview, not cloth simulation. **The downloaded PDF and SVG are the
+fixed 139 mm reference and do not follow the browser sliders.** The adult
+configurator remains at reference size 38.
+
+
+## Source history
+
+The four original signed commits from the supplied project are retained in
+`history/original-source.bundle`, with original head
+`9e266e50c6a1d656c8ea4d501e73bd71a7f2674a`. The archive import workflow makes
+that history available under `archive/original-source`; the public integration
+connects it to the current source snapshot without rewriting its signed objects.
+See [history/README.md](history/README.md).
