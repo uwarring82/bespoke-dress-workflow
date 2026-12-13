@@ -1,0 +1,33 @@
+# Reference case A: 1950s "New Look" — fitted bodice, full circle skirt over a
+# petticoat, wide boat neck, sleeveless, belt at the natural waist.
+schema: dresswork/design/v1
+name: new-look
+title: New-Look-Kleid mit U-Boot-Ausschnitt und Tellerrock
+fabric: ../fabrics/cotton-sateen.yaml
+bodice:
+  neckline:
+    style: bateau       # bateau | scoop | v
+    widen: 5.0          # neck point moved out along the shoulder [cm]
+    front_depth: 5.0    # below side-neck-point level at centre front [cm]
+    back_depth: 4.0     # below side-neck-point level at centre back [cm]
+  armhole_cut_in: 1.5   # shoulder point moved in for a sleeveless line [cm]
+  ease:
+    bust: 6.0
+    waist: 2.0
+skirt:
+  style: circle         # circle | gathered | pencil
+  fullness: 1.0         # circle: fraction of a full circle; gathered: gather ratio
+  panels: 4
+  length: 68.0          # from the waist seam, finished
+  ease_hip: 6.0
+  petticoat: true
+belt:
+  width: 3.5
+  color: "#1a1a1a"
+closure: Nahtverdeckter Reißverschluss in der hinteren Mitte (ca. 55 cm)
+lining: Oberteil gefüttert (Baumwollbatist), Rock ungefüttert
+seam_allowance: 1.5
+hem_allowance: 1.0      # narrow hem: circle skirts are hemmed narrow
+notes:
+  - Tellerrock vor dem Säumen mindestens 24 h hängen lassen (Schrägfadenbereiche längen sich).
+  - Petticoat separat, Länge ca. 5 cm kürzer als der Rock.

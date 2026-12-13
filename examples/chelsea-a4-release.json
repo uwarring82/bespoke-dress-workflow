@@ -1,0 +1,32 @@
+{
+  "revision": "chelsea-a4-v0.2",
+  "date": "2026-12-13",
+  "source_archive": "bespoke-dress-workflow-pages.zip",
+  "source_archive_sha256": "52011aa0c38fcd7e021f5f433b03cdc4c74b9afa74d7739ab1429f1ad9943789",
+  "validation": {
+    "python_tests_passed": 65,
+    "chelsea_tests": 43,
+    "pdf_pages": 4,
+    "page_mm": [
+      210,
+      297
+    ],
+    "static_site_build": "passed",
+    "remote_publication": "not performed; repository lookup returned 404",
+    "physical_fit": "not tested"
+  },
+  "artifacts": {
+    "examples/chelsea-winter-top-a4.pdf": {
+      "bytes": 32555,
+      "sha256": "1b57fbbf0c67b7bedccf236df5439ff593733509ee81e5dd04996e40fb335f52"
+    },
+    "examples/chelsea-winter-top.svg": {
+      "bytes": 25128,
+      "sha256": "d852b64b6ea050fc14a414fc58a942398f7d036360b38acdd99e299bca3a5e8f"
+    },
+    "examples/chelsea-winter-top-checks.json": {
+      "bytes": 3905,
+      "sha256": "ba1aba308fee55988716a93ab83224cf63a034ec7feca5345d62f26db5437cf9"
+    }
+  }
+}

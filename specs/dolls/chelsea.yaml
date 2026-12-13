@@ -1,0 +1,42 @@
+schema: dresswork/doll-top/v2
+label: Chelsea published 139 mm specimen - original winter knit top prototype
+units: mm
+reference:
+  measurement_status: published measurements of one author's doll, not the user's doll
+  measured_by: Chelly Wood
+  specimen_height: 139
+  source: https://chellywood.com/2026/07/14/what-are-the-sewing-measurements-for-a-mattel-chelsea-doll-tapemeasuretuesday-sewingmama/
+  source_image: https://chellywood.com/wp-content/uploads/2026/07/Chelsea-Doll-Measurements.jpg
+  source_date: '2026-07-14'
+  checked_date: '2026-12-13'
+  manufacturer_nominal_height: 152.4
+  manufacturer_source: https://shop.mattel.com/products/barbie-chelsea-doll-small-doll-wearing-removable-checked-dress-with-blonde-hair-blue-eyes-hxm95
+  manufacturer_note: HXM95 is advertised as 6 inches; no clothing girths are specified. Do not scale by height.
+  construction_source: https://www.phoebeandegg.com/blog/2026/4/15/k93tcdmia2npcup0ukhn6bmhjl536j
+  interpretation: Sleeve circumference in the source includes the widest arm or hand as needed. It is not labelled as measured upper-arm girth here.
+body:
+  chest: 67
+  neck: 35
+  hip: 75
+  sleeve_inseam: 35
+  sleeve_clearance: 32
+  collar_to_waist: 26
+  underarm_to_waist: 9
+  shoulder_to_cuff: 40
+design:
+  color: '#F3EFE4'
+  fabric: thin fine-gauge stretch knit or soft cotton jersey
+  body_length: 35
+  chest_ease: 8
+  hip_ease: 4
+  sleeve_ease: 2
+  seam_allowance: 3
+  neck_turnunder: 2
+  hem_allowance: 4
+  cuff_allowance: 4
+  back_turnunder: 5
+  back_overlap: 6
+  front_neck_depth: 5
+  back_neck_depth: 2
+  construction: straight sleeve attachment, full back opening, gently flared body
+  drafting_status: All ease, allowance, neckline and body-length choices are original unvalidated design choices. Armhole depth is inferred, not directly measured.

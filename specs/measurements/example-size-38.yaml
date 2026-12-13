@@ -1,0 +1,24 @@
+# Example body measurements, roughly German women's size 38.
+# Orientation values for testing the pipeline, not an official size standard.
+# Real measurements belong in private/ (git-ignored).
+schema: dresswork/measurements/v1
+label: example-size-38
+mode: body            # body | garment
+units: cm
+body:
+  height: 168
+  bust: 88              # Brustumfang, fullest point, tape horizontal
+  waist: 72             # Taillenumfang, natural waist
+  hip: 97               # Hüftumfang, fullest point
+  neck: 35              # Halsumfang at the base
+  back_length: 41.5     # Rückenlänge, nape (C7) to waist
+  front_length: 45.0    # Vordere Länge, side neck point over bust point to waist
+  shoulder_length: 12.4 # Schulterlänge, side neck point to shoulder point
+  back_width: 34.5      # Rückenbreite, across the back between the arm creases
+  chest_width: 32.5     # Brustbreite, across the front between the arm creases
+  bust_point_distance: 19.2  # Brustpunktabstand
+  bust_depth: 26.0      # Brusttiefe, side neck point to bust point
+  waist_to_hip: 20.6    # Hüfttiefe
+  waist_to_knee: 58.5   # Knielänge ab Taille
+# Corrections from fittings (see specs/fittings/), applied on top of `body`.
+adjustments: {}

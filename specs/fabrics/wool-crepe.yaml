@@ -1,0 +1,10 @@
+schema: dresswork/fabric/v1
+name: Wollkrepp
+composition: 100 % Schurwolle
+weight_gsm: 230
+width_cm: 150
+stiffness: 0.35
+stretch: 0.02
+directional: false
+color: "#1f2a44"
+notes: Matt, fällt weich, gut formbar mit Dampf – klassisch für Etuikleider.

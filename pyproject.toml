@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dresswork"
+version = "0.1.0"
+description = "Reproducible bespoke-dress workflow: measurements -> parametric pattern -> 3D preview -> atelier hand-over"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pyyaml>=6",
+  "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pypdf>=5"]
+snapshot = ["playwright>=1.40", "Pillow>=10"]
+print = ["reportlab>=4"]
+
+[project.scripts]
+dresswork = "dresswork.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

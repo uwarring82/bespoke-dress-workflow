@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleid konfigurieren</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,500;0,700;1,500&family=Figtree:wght@400;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an atelier fitting table — calm, exact, a little festive.
+   IDEA: the dress on its stand, swatch book and thread box beside it.
+   PICTURE: the live 3D dress fills the stage; the wheel and thread chips are the tools.
+   COLOUR and TYPE: white table, navy ink, sateen-red action; Libre Bodoni + Figtree.
+   LAYOUT: stage left, tool panel right (stacked below 900px); detail render as an overlay. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151d);--ink:light-dark(#1b1e27,#eceae4);
+--mute:light-dark(#5d6170,#a3a6b2);--navy:light-dark(#1f2a44,#c9d3ea);--red:light-dark(#a3272f,#e2626a);
+--line:light-dark(#e3dfd6,#2b3040);--card:light-dark(#faf8f4,#1a1e29);--stage:light-dark(#f4f1ea,#191d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Bodoni",Georgia,serif;line-height:1.1;margin:0;color:var(--navy)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(3vw,14px);border-bottom:1px solid var(--line)}
+.top a.back{color:var(--red);text-decoration:none;font-weight:600;padding:10px 0}
+.top h1{font-size:22px;margin-right:auto}
+.seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600;color:var(--navy)}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.tool{min-height:44px;padding:9px 13px;border-radius:8px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:600}
+.tool:disabled{opacity:.4;cursor:default}
+</style>
+<header class="top">
+  <a class="back" href="index.html">← Übersicht</a>
+  <h1>Kleid konfigurieren</h1>
+  <div class="seg" id="modell" role="group" aria-label="Modell">
+    <button data-d="new-look" aria-pressed="true">New-Look</button>
+    <button data-d="etui" aria-pressed="false">Etui</button>
+  </div>
+  <button class="tool" id="undo" disabled title="Rückgängig (Strg+Z)">↶ Rückgängig</button>
+  <button class="tool" id="reset">Zurücksetzen</button>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100svh - 66px);min-height:560px}
+.stage{position:relative;background:var(--stage)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.views{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.views button{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);cursor:pointer;font-size:14px;font-weight:600}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute);pointer-events:none}
+.saved-hint{position:absolute;right:12px;top:12px;max-width:min(320px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 20px rgb(0 0 0 / .08)}
+.saved-hint button{margin-top:6px}
+.sample{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mute)}
+.panel{overflow-y:auto;border-left:1px solid var(--line);padding:6px 18px 40px}
+.panel section{padding:18px 0;border-bottom:1px solid var(--line)}
+.panel h2{font-size:21px;margin-bottom:12px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:62svh;min-height:380px}.panel{border-left:0;overflow:visible}}
+</style>
+<main class="app">
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="3D-Ansicht des Kleides, ziehen zum Drehen"></canvas>
+    <div class="loading" id="loading">Lade Modell …</div>
+    <div class="views" role="group" aria-label="Ansicht">
+      <button data-view="front">Vorne</button><button data-view="side">Seite</button>
+      <button data-view="back">Hinten</button><button data-view="mono">Monogramm</button>
+    </div>
+    <div class="saved-hint" id="savedHint" hidden></div>
+    <div class="sample">Beispielmaße (etwa Gr. 38)</div>
+  </div>
+
+  <aside class="panel" aria-label="Einstellungen">
+
+<style>
+.targets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed=true],.chip[aria-checked=true]{border-color:var(--navy);background:var(--card)}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgb(0 0 0 / .18);flex:none}
+.wheelbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.wheel{position:relative;width:200px;height:200px;touch-action:none;cursor:crosshair}
+.wheel canvas{width:200px;height:200px;display:block;border-radius:50%}
+.wheel .mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / .45),0 2px 6px rgb(0 0 0 / .3);pointer-events:none}
+.readout{display:grid;gap:8px}
+.big{width:100%;height:52px;border-radius:10px;border:1px solid var(--line)}
+.cname{font-family:"Libre Bodoni",serif;font-size:19px;color:var(--navy)}
+.hex{font:16px "IBM Plex Mono",monospace;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+label.lbl{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input[type=range]{width:100%;accent-color:var(--navy);min-height:32px}
+.presets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:12px}
+.presets button{aspect-ratio:1;border-radius:8px;border:1px solid rgb(0 0 0 / .15);cursor:pointer;min-height:36px}
+.presets button[aria-pressed=true]{outline:2px solid var(--navy);outline-offset:2px}
+@media(max-width:420px){.wheelbox{grid-template-columns:minmax(0,1fr);justify-items:center}.readout{width:100%}}
+</style>
+    <section aria-labelledby="h-farbe">
+      <h2 id="h-farbe">Farben</h2>
+      <div class="targets" id="targets" role="radiogroup" aria-label="Was färben?"></div>
+      <div class="wheelbox">
+        <div class="wheel" id="wheel" role="slider" aria-label="Farbton und Sättigung" tabindex="0">
+          <canvas id="wheelcv" width="400" height="400"></canvas><span class="mk" id="mk"></span>
+        </div>
+        <div class="readout">
+          <div class="big" id="big"></div>
+          <div class="cname" id="cname"></div>
+          <input class="hex" id="hex" aria-label="Farbe als Hex-Wert" spellcheck="false" maxlength="7">
+        </div>
+      </div>
+      <label class="lbl" for="val">Helligkeit</label>
+      <input type="range" id="val" min="0" max="100" value="80">
+      <div class="presets" id="presets" aria-label="Farben der 1950er"></div>
+    </section>
+
+<style>
+.toggles{display:grid;gap:8px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:6px 4px;border:0;background:none;cursor:pointer;width:100%;text-align:left;font-weight:600}
+.sw .track{width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .3);transition:transform .2s}
+.sw[aria-checked=true] .track{background:var(--navy)}
+.sw[aria-checked=true] .track::after{transform:translateX(18px)}
+.sw small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+</style>
+    <section aria-labelledby="h-zub">
+      <h2 id="h-zub">Zubehör</h2>
+      <div class="toggles">
+        <button class="sw" role="switch" data-t="guertel_an" aria-checked="false"><span>Gürtel<small>3,5 cm in der Taille</small></span><span class="track"></span></button>
+        <button class="sw" role="switch" data-t="schleife_an" aria-checked="false"><span>Schleife<small>vorne am Gürtel</small></span><span class="track"></span></button>
+        <button class="sw" role="switch" data-t="paspel_an" aria-checked="false"><span>Paspel<small>an Ausschnitt und Armausschnitten</small></span><span class="track"></span></button>
+      </div>
+    </section>
+
+<style>
+.monohead{display:flex;gap:14px;align-items:center}
+.monoprev{width:92px;height:74px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.monoprev canvas{width:76px;height:60px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.yarns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.yarns .chip{border-radius:10px;justify-content:flex-start}
+.yarns .dot.met{background-image:linear-gradient(135deg,rgb(255 255 255 / .55),transparent 45%,rgb(0 0 0 / .25))}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+    <section aria-labelledby="h-mono">
+      <h2 id="h-mono">Monogramm</h2>
+      <div class="monohead">
+        <div class="monoprev"><canvas id="monoprev" width="152" height="120" aria-label="Vorschau des gestickten W"></canvas></div>
+        <button class="sw" role="switch" data-t="mono_an" aria-checked="false"><span>W sticken<small>das geschwungene W der Weihnachtskarten</small></span><span class="track"></span></button>
+      </div>
+      <div id="monoopts">
+        <label class="lbl">Position</label>
+        <div class="row" id="pos" role="radiogroup" aria-label="Position des Monogramms"></div>
+        <label class="lbl" for="size">Größe: <span id="sizeout"></span></label>
+        <input type="range" id="size" min="2" max="8" step="0.5" value="4">
+        <label class="lbl">Stickart</label>
+        <div class="row" id="stil" role="radiogroup" aria-label="Stickart"></div>
+        <label class="lbl">Garn</label>
+        <div class="yarns" id="yarns" role="radiogroup" aria-label="Garnfarbe"></div>
+        <p class="note">Eigene Garnfarbe: oben unter Farben „Garn“ wählen und mit dem Farbrad einstellen.</p>
+      </div>
+    </section>
+
+<style>
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px;margin:0 0 14px}
+.sum dt{color:var(--mute)} .sum dd{margin:0;display:flex;gap:8px;align-items:center}
+.go{width:100%;min-height:52px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:progress}
+</style>
+    <section aria-labelledby="h-ab">
+      <h2 id="h-ab">Auswahl</h2>
+      <dl class="sum" id="sum"></dl>
+      <button class="go" id="final">Auswahl abschließen und Detail-Render erstellen</button>
+      <p class="note" id="finalnote">Nach Abschluss kannst du die Ansichten und die Auswahl als Dateien speichern.</p>
+    </section>
+  </aside>
+</main>
+
+<style>
+.detail{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px max(3vw,14px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.dhead h2{font-size:24px;margin-right:auto}
+.status{font-size:14px;color:var(--mute)}
+.dbody{max-width:1240px;margin:0 auto;padding:20px max(3vw,14px) 60px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip figure{flex:0 0 min(560px,86vw);margin:0;scroll-snap-align:start;min-width:0}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--stage);display:block}
+.strip figcaption{padding:8px 2px;font-size:14px}
+.strip figcaption b{display:block;font-family:"Libre Bodoni",serif;font-size:18px;color:var(--navy);font-weight:500}
+.nav{display:flex;gap:8px;margin:8px 0 18px}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:10px}
+.spec table{width:100%;border-collapse:collapse;font-size:15px}
+.spec td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.spec td:first-child{color:var(--mute);width:42%}
+pre.code{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 "IBM Plex Mono",monospace;overflow-x:auto;white-space:pre}
+@media(max-width:800px){.spec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="detail" id="detail" hidden aria-labelledby="h-detail">
+  <div class="dhead">
+    <h2 id="h-detail">Detail-Render</h2>
+    <span class="status" id="dstatus"></span>
+    <button class="tool" id="dback">Zurück zum Konfigurator</button>
+  </div>
+  <div class="dbody">
+    <div class="strip" id="strip" tabindex="0" aria-label="Detailansichten"></div>
+    <div class="nav">
+      <button class="tool" id="prev">← Zurück</button><button class="tool" id="next">Weiter →</button>
+      <button class="tool" id="saveimg">Diese Ansicht speichern</button>
+    </div>
+    <div class="spec">
+      <div><h3>Spezifikation</h3><table id="spectab"></table></div>
+      <div><h3>Für das Repository</h3>
+        <p class="note">Als Ergänzung zur Entwurfsdatei <code id="specfile"></code>.</p>
+        <pre class="code" id="yaml"></pre>
+        <div class="row"><button class="tool" id="copy">Kopieren</button><button class="tool" id="savejson">Als JSON speichern</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="vendor/three.min.js"></script>
+<script>
+{
+// ---------------------------------------------------------------- constants
+const W_PATH = "M59.94 6.79C59.94 5.88 59.24 5.17 58.40 5.17C57.48 5.17 56.85 5.88 56.92 6.79C56.99 7.98 55.31 9.11 53.13 9.46C50.18 4.40 45.61 0.40 40.98 0.40C36.98 0.40 35.08 2.79 35.08 5.17C35.08 11.49 45.05 13.18 51.30 12.61C52.99 16.13 53.90 20.34 53.90 24.41C53.90 36.07 47.72 44.42 38.88 44.42C33.68 44.42 31.29 40.63 30.10 38.67C34.59 33.12 37.26 25.81 37.26 21.32C37.26 14.86 34.17 13.67 32.20 13.67C26.94 13.67 24.48 21.39 24.48 26.80C24.48 31.15 25.19 35.01 26.45 38.17C23.71 41.12 20.20 43.58 16.27 43.58C13.88 43.58 11.99 42.60 10.58 41.19C8.76 39.29 7.78 36.14 7.78 31.99C7.78 28.27 8.69 23.99 10.51 20.06C19.01 20.06 29.26 13.53 29.26 8.83C29.26 6.23 27.29 4.40 24.62 4.40C18.37 4.40 12.55 9.95 8.76 16.90C6.16 16.27 3.42 14.23 3.42 10.51C3.42 10.23 3.56 9.11 3.56 8.90C3.56 8.05 2.93 7.35 2.08 7.35C0.40 7.35 0.40 9.32 0.40 10.51C0.40 15.15 3.56 18.37 7.42 19.57C5.74 23.64 4.61 27.99 4.61 31.99C4.61 40.91 8.69 46.39 16.27 46.39C20.34 46.39 24.34 44.49 27.92 40.91C30.38 45.26 34.52 47.30 38.88 47.30C49.34 47.30 57.06 37.96 57.06 24.41C57.06 20.20 56.08 15.85 54.46 12.06C58.61 11 59.94 8.83 59.94 6.79Z M38.31 5.17C38.31 4.19 39.23 3.42 40.98 3.42C43.79 3.42 47.16 5.74 49.90 9.81C42.52 10.09 38.31 7.56 38.31 5.17Z M32.20 16.69C33.61 16.69 34.10 18.65 34.10 21.32C34.10 24.62 32.13 30.87 28.76 35.79C27.99 33.26 27.57 29.96 27.57 26.80C27.57 22.59 29.47 16.69 32.20 16.69Z M24.62 7.35C25.26 7.35 26.10 7.70 26.10 8.83C26.10 11.14 19.01 16.34 12.06 17.04C15.35 11.28 20.27 7.35 24.62 7.35"; // Monogramm W from the Christmas-card design system (monogramm.js), unchanged
+const W_RATIO = 60.34 / 47.7;
+
+const COLORS = [ // [name, hex] — first 16 are the period presets
+  ["Kirschrot","#a3272f"],["Marine","#1f2a44"],["Pastellrosa","#e7b9c0"],["Mint","#a9d8c4"],
+  ["Senfgelb","#d9a73a"],["Himmelblau","#8fb8de"],["Schwarz","#1b1b1d"],["Elfenbein","#f1e9d8"],
+  ["Tannengrün","#1f3b2d"],["Weinrot","#681c22"],["Altrosa","#c98b8f"],["Puderblau","#b9cfe4"],
+  ["Salbei","#9caf88"],["Koralle","#e8735a"],["Lavendel","#b7a6d6"],["Camel","#b5835a"],
+  ["Siegelrot","#8c1c22"],["Nachtblau","#141c2e"],["Zitronengelb","#f0d75a"],["Fuchsia","#c2185b"],
+  ["Creme","#f2e8d2"],["Weiß","#fafafa"],["Anthrazit","#3a3d42"],["Taubengrau","#9a9a9a"],
+  ["Schokobraun","#4a2f24"],["Gold","#a8874e"],["Silber","#c0c0c8"],["Türkis","#2a9d8f"]];
+const YARNS = [
+  {name:"Gold metallic (wie die Karte)",hex:"#a8874e",met:true},{name:"Hellgold metallic",hex:"#d9bf7a",met:true},
+  {name:"Silber metallic",hex:"#c0c0c8",met:true},{name:"Elfenbein",hex:"#f1e9d8",met:false},
+  {name:"Weiß",hex:"#fafafa",met:false},{name:"Schwarz",hex:"#1b1b1d",met:false},
+  {name:"Marine",hex:"#1f2a44",met:false},{name:"Siegelrot",hex:"#8c1c22",met:false},
+  {name:"Tannengrün",hex:"#1f3b2d",met:false},{name:"Altrosa",hex:"#c98b8f",met:false}];
+const TARGETS = [["kleid","Kleid"],["guertel","Gürtel"],["schleife","Schleife"],["paspel","Paspel"],["garn","Garn"]];
+const POSITIONS = [["brust","Brust links"],["guertel","Gürtel vorne"],["rock","Rock seitlich"],["saum","Am Saum"],["nacken","Nacken hinten"]];
+const STILE = [["platt","Plattstich"],["kontur","Kontur"]];
+const HEX = /^#[0-9a-f]{6}$/i;
+
+// ---------------------------------------------------------------- colour maths
+const hex2rgb = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+const rgb2hex = c => "#" + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+function rgb2hsv([r,g,b]) { r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  let h=0; if (d) { h = mx===r ? ((g-b)/d)%6 : mx===g ? (b-r)/d+2 : (r-g)/d+4; h*=60; if (h<0) h+=360; }
+  return [h, mx ? d/mx : 0, mx]; }
+function hsv2rgb(h,s,v) { const f = n => { const k=(n+h/60)%6; return v - v*s*Math.max(0, Math.min(k, 4-k, 1)); };
+  return [f(5)*255, f(3)*255, f(1)*255]; }
+const mix = (a, b, t) => rgb2hex(hex2rgb(a).map((v, i) => v + (hex2rgb(b)[i] - v) * t));
+function colorName(h) { const c = hex2rgb(h); let best = COLORS[0], bd = 1e9;
+  for (const k of COLORS) { const d = hex2rgb(k[1]).reduce((s, v, i) => s + (v-c[i])**2 * [0.3,0.59,0.11][i]*3, 0); if (d < bd) { bd = d; best = k; } }
+  return (bd < 260 ? "" : "ähnlich ") + best[0]; }
+
+// ---------------------------------------------------------------- state
+const $ = id => document.getElementById(id);
+const cache = {};
+let D = null;                     // current design data
+let S = null;                     // current selection
+let target = "kleid";
+const history = [];
+const LS = "dresswork-konfigurator-v1";
+function defaults(d) { return { design: d.design, ...d.defaults, garn_name: YARNS[0].name, garn_met: true,
+  mono_an: true, mono_pos: "brust", mono_size: 4, mono_stil: "platt" }; }
+function sanitize(o, d) { // values from storage or the database are untrusted
+  const base = defaults(d), out = { ...base };
+  for (const k of ["kleid","guertel","schleife","paspel","garn"]) if (HEX.test(o?.[k] || "")) out[k] = o[k].toLowerCase();
+  for (const k of ["guertel_an","schleife_an","paspel_an","mono_an","garn_met"]) if (typeof o?.[k] === "boolean") out[k] = o[k];
+  if (POSITIONS.some(p => p[0] === o?.mono_pos)) out.mono_pos = o.mono_pos;
+  if (STILE.some(p => p[0] === o?.mono_stil)) out.mono_stil = o.mono_stil;
+  if (typeof o?.mono_size === "number" && o.mono_size >= 2 && o.mono_size <= 8) out.mono_size = o.mono_size;
+  if (typeof o?.garn_name === "string") out.garn_name = o.garn_name.slice(0, 60);
+  out.design = d.design; return out; }
+function remember() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+function pushHistory() { history.push(JSON.stringify(S)); if (history.length > 60) history.shift(); $("undo").disabled = false; }
+
+// ---------------------------------------------------------------- three.js scene
+const cv = $("cv");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 3000);
+scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8070, 1.0));
+const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(130, 260, 230); scene.add(key);
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -110, right: 110, top: 190, bottom: -30, near: 50, far: 700 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.6;
+const rim = new THREE.DirectionalLight(0xdfe8ff, 0.75); rim.position.set(-220, 170, -190); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xfff2e0, 0.35); fill.position.set(-170, 70, 210); scene.add(fill);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(110, 72), new THREE.MeshStandardMaterial({ color: 0xe9e3d7, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.05; floor.receiveShadow = true; scene.add(floor);
+function setStageColor() { // resolved rgb() of the stage, so light-dark() follows the theme
+  const m = getComputedStyle($("stage")).backgroundColor.match(/\d+(\.\d+)?/g);
+  scene.background = m ? new THREE.Color(`rgb(${m[0] | 0},${m[1] | 0},${m[2] | 0})`) : new THREE.Color("#f4f1ea"); }
+
+const group = new THREE.Group(); scene.add(group);
+const M = {};   // meshes of the current design
+let decal = null, bow = null, piping = [];
+
+function b64(s, T) { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); }
+function geom(m) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(b64(m.p, Float32Array), 3));
+  g.setIndex(new THREE.BufferAttribute(b64(m.i, m.i32 ? Uint32Array : Uint16Array), 1));
+  if (m.n) g.setAttribute("normal", new THREE.BufferAttribute(b64(m.n, Int8Array), 3, true)); else g.computeVertexNormals();
+  if (m.uv) g.setAttribute("uv", new THREE.BufferAttribute(b64(m.uv, Float32Array), 2));
+  return g;
+}
+
+// fabric surface textures (bump), procedural
+function weaveTexture(sateen) {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d");
+  x.fillStyle = "#808080"; x.fillRect(0, 0, 256, 256);
+  if (sateen) { // 5-harness sateen floats: short diagonal steps
+    for (let r = 0; r < 32; r++) for (let k = 0; k < 32; k++) {
+      const off = (k * 2) % 5; if ((r + off) % 5) continue;
+      x.fillStyle = "#5a5a5a"; x.fillRect(k * 8, r * 8, 8, 2);
+    }
+    x.globalAlpha = .25; for (let i = 0; i < 256; i += 2) { x.fillStyle = i % 4 ? "#909090" : "#707070"; x.fillRect(0, i, 256, 1); }
+  } else { // crepe: twisted-yarn pebble
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 2600; i++) { const v = 90 + rnd() * 80 | 0; x.fillStyle = `rgb(${v},${v},${v})`;
+      x.beginPath(); x.arc(rnd() * 256, rnd() * 256, 1 + rnd() * 2.2, 0, 7); x.fill(); }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  t.repeat.set(1 / 1.6, 1 / 1.6); return t;
+}
+
+function fabricMaterial(d, color) {
+  const sateen = d.fabric.sheen;
+  return new THREE.MeshPhysicalMaterial({ color, side: THREE.DoubleSide,
+    roughness: sateen ? 0.5 : 0.9, sheen: sateen ? 1.0 : 0.25, sheenRoughness: sateen ? 0.32 : 0.8,
+    sheenColor: new THREE.Color(sateen ? "#ffffff" : "#bbbbbb"),
+    bumpMap: weaveTexture(sateen), bumpScale: sateen ? 6 : 8 });
+}
+
+function clearGroup() {
+  for (const o of [...group.children]) { group.remove(o); o.traverse?.(c => { c.geometry?.dispose(); if (c.material) [].concat(c.material).forEach(m => { m.map?.dispose(); m.bumpMap?.dispose(); m.dispose(); }); }); }
+  decal = null; bow = null; piping = [];
+}
+
+function buildScene(d) {
+  clearGroup();
+  const add = (name, mat, shadow = true) => { const m = new THREE.Mesh(geom(d.meshes[name]), mat); m.castShadow = m.receiveShadow = shadow; group.add(m); M[name] = m; return m; };
+  add("form", new THREE.MeshStandardMaterial({ color: "#d9d2c5", roughness: .95 }));
+  add("stand", new THREE.MeshStandardMaterial({ color: "#6b6b6b", roughness: .5, metalness: .3 }));
+  add("dress", fabricMaterial(d, S.kleid));
+  add("belt", new THREE.MeshPhysicalMaterial({ color: S.guertel, roughness: .45, sheen: .6, sheenRoughness: .4, polygonOffset: true, polygonOffsetFactor: -1 }));
+  M.belt.geometry.computeVertexNormals();
+  const pipeMat = new THREE.MeshPhysicalMaterial({ color: S.paspel, roughness: .5, sheen: .8 });
+  for (const b of d.piping) {
+    const a = b64(b, Float32Array), pts = [];
+    for (let i = 0; i < a.length; i += 3) pts.push(new THREE.Vector3(a[i], a[i+1], a[i+2]));
+    const curve = new THREE.CatmullRomCurve3(pts, true, "centripetal");
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, pts.length * 2, 0.26, 8, true), pipeMat);
+    tube.castShadow = true; group.add(tube); piping.push(tube);
+  }
+  frame(true);
+}
+
+// ---------------------------------------------------------------- anchors (raycast onto the surface)
+const ray = new THREE.Raycaster();
+function hit(mesh, origin, toward) {
+  if (!mesh) return null;
+  const dir = toward.clone().sub(origin).normalize(); ray.set(origin, dir);
+  const h = ray.intersectObject(mesh, false)[0]; if (!h) return null;
+  const n = h.face.normal.clone(); if (n.dot(dir) > 0) n.negate();
+  return { point: h.point, normal: n, mesh };
+}
+function radialHit(mesh, phiDeg, y) { const p = phiDeg * Math.PI / 180;
+  return hit(mesh, new THREE.Vector3(400 * Math.cos(p), y, 400 * Math.sin(p)), new THREE.Vector3(0, y, 0)); }
+function anchor(pos) {
+  const L = D.levels;
+  if (pos === "guertel") {
+    const onBelt = S.guertel_an && hit(M.belt, new THREE.Vector3(0, L.waist, 300), new THREE.Vector3(0, L.waist, 0));
+    return onBelt || hit(M.dress, new THREE.Vector3(0, L.waist, 300), new THREE.Vector3(0, L.waist, 0));
+  }
+  if (pos === "brust") return hit(M.dress, new THREE.Vector3(7.5, L.bust + 7, 300), new THREE.Vector3(7.5, L.bust + 7, 0));
+  if (pos === "nacken") { const y = L.snp - D.neck.back_depth - 4.5; return hit(M.dress, new THREE.Vector3(0, y, -300), new THREE.Vector3(0, y, 0)); }
+  if (pos === "rock") return radialHit(M.dress, 62, L.waist - 0.42 * D.skirt.length);
+  return radialHit(M.dress, 112, D.hem_h + 8);
+}
+
+// ---------------------------------------------------------------- embroidery
+function embroidery(hex, met, stil, px = 768) {
+  const w = px, h = Math.round(px / W_RATIO), m = 18, sc = (w - 2 * m) / 60.34;
+  const col = document.createElement("canvas"), bump = document.createElement("canvas");
+  col.width = bump.width = w; col.height = bump.height = h;
+  const path = new Path2D(W_PATH), cx = col.getContext("2d"), bx = bump.getContext("2d");
+  for (const x of [cx, bx]) { x.setTransform(sc, 0, 0, sc, m, m + (h - 2 * m - 47.7 * sc) / 2); }
+  const light = mix(hex, "#ffffff", met ? .55 : .28), dark = mix(hex, "#000000", met ? .45 : .32);
+  if (stil === "kontur") {
+    for (const [x, c1, c2] of [[cx, hex, light], [bx, "#c8c8c8", "#ffffff"]]) {
+      x.lineJoin = "round"; x.lineCap = "round";
+      x.strokeStyle = c1; x.lineWidth = 1.5; x.stroke(path);
+      x.setLineDash([1.1, .5]); x.strokeStyle = c2; x.lineWidth = .7; x.stroke(path); x.setLineDash([]);
+    }
+  } else {
+    cx.save(); cx.clip(path); cx.fillStyle = hex; cx.fillRect(-5, -5, 75, 60);
+    bx.save(); bx.clip(path); bx.fillStyle = "#b4b4b4"; bx.fillRect(-5, -5, 75, 60);
+    // satin stitches: parallel threads at 58°, alternating sheen
+    const step = .38; let i = 0;
+    for (let t = -60; t < 80; t += step, i++) {
+      const a = 58 * Math.PI / 180, dx = Math.cos(a) * 90, dy = Math.sin(a) * 90;
+      for (const [x, c] of [[cx, i % 3 === 0 ? light : i % 3 === 1 ? hex : dark], [bx, i % 2 ? "#ffffff" : "#8c8c8c"]]) {
+        x.strokeStyle = c; x.lineWidth = step * .9; x.beginPath(); x.moveTo(t - dx, -dy + 30); x.lineTo(t + dx, dy + 30); x.stroke(); }
+    }
+    if (met) { cx.globalAlpha = .5; for (let t = -60; t < 80; t += 2.6) { cx.strokeStyle = "#fff8e0"; cx.lineWidth = .18; cx.beginPath(); cx.moveTo(t - 47, -48); cx.lineTo(t + 47, 108); cx.stroke(); } cx.globalAlpha = 1; }
+    cx.restore(); bx.restore();
+    cx.strokeStyle = dark; cx.lineWidth = .45; cx.stroke(path);   // split-stitch outline
+    bx.strokeStyle = "#ffffff"; bx.lineWidth = .5; bx.stroke(path);
+  }
+  return { col, bump };
+}
+
+function decalGeometry(target, w, h) {
+  const g = target.mesh.geometry, P = g.attributes.position, N = g.attributes.normal, I = g.index.array;
+  const p = target.point, n = target.normal.clone().normalize();
+  let up = new THREE.Vector3(0, 1, 0); if (Math.abs(n.dot(up)) > .95) up = new THREE.Vector3(0, 0, 1);
+  const v = up.sub(n.clone().multiplyScalar(n.dot(up))).normalize(), u = new THREE.Vector3().crossVectors(v, n);
+  const pos = [], nor = [], uv = [], A = new THREE.Vector3(), Nv = new THREE.Vector3(), d = new THREE.Vector3();
+  const lim = Math.max(w, h) * 0.75;
+  for (let t = 0; t < I.length; t += 3) {
+    const loc = [];
+    for (let k = 0; k < 3; k++) {
+      const idx = I[t + k]; A.fromBufferAttribute(P, idx); d.subVectors(A, p);
+      const du = d.dot(u), dv = d.dot(v), dn = d.dot(n);
+      if (Math.abs(du) > lim || Math.abs(dv) > lim || Math.abs(dn) > 2.5) { loc.length = 0; break; }
+      Nv.fromBufferAttribute(N, idx); if (Nv.dot(n) < .25) { loc.length = 0; break; }
+      loc.push([A.x + Nv.x * .07, A.y + Nv.y * .07, A.z + Nv.z * .07, Nv.x, Nv.y, Nv.z, du / w + .5, dv / h + .5]);
+    }
+    if (loc.length === 3) for (const q of loc) { pos.push(q[0], q[1], q[2]); nor.push(q[3], q[4], q[5]); uv.push(q[6], q[7]); }
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  out.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  return out;
+}
+
+let monoAnchor = null;
+function buildDecal() {
+  if (decal) { group.remove(decal); decal.geometry.dispose(); decal.material.map.dispose(); decal.material.bumpMap.dispose(); decal.material.dispose(); decal = null; }
+  drawMonoPreview();
+  if (!S.mono_an || !D) return;
+  monoAnchor = anchor(S.mono_pos); if (!monoAnchor) return;
+  const { col, bump } = embroidery(S.garn, S.garn_met, S.mono_stil);
+  const map = new THREE.CanvasTexture(col); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const bmp = new THREE.CanvasTexture(bump);
+  for (const t of [map, bmp]) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; }
+  const w = S.mono_size * 1.0, h = w / W_RATIO;
+  const mat = new THREE.MeshPhysicalMaterial({ map, bumpMap: bmp, bumpScale: 2.2, transparent: true, alphaTest: .25,
+    roughness: S.garn_met ? .32 : .55, metalness: S.garn_met ? .75 : 0, sheen: S.garn_met ? 0 : .9, sheenRoughness: .3,
+    polygonOffset: true, polygonOffsetFactor: -4, side: THREE.DoubleSide });
+  decal = new THREE.Mesh(decalGeometry(monoAnchor, w, h), mat); decal.castShadow = false; group.add(decal);
+}
+function drawMonoPreview() {
+  const c = $("monoprev"), x = c.getContext("2d"); x.clearRect(0, 0, c.width, c.height);
+  const { col } = embroidery(S.garn, S.garn_met, S.mono_stil, 300);
+  x.globalAlpha = S.mono_an ? 1 : .35; x.drawImage(col, 6, 6, c.width - 12, c.height - 12); x.globalAlpha = 1;
+}
+
+// ---------------------------------------------------------------- bow
+function buildBow() {
+  if (bow) { group.remove(bow); bow.traverse(c => { c.geometry?.dispose(); }); bow.children[0]?.material.dispose(); bow = null; }
+  if (!S.schleife_an || !D) return;
+  const L = D.levels, a = (S.guertel_an && hit(M.belt, new THREE.Vector3(0, L.waist, 300), new THREE.Vector3(0, L.waist, 0)))
+    || hit(M.dress, new THREE.Vector3(0, L.waist, 300), new THREE.Vector3(0, L.waist, 0));
+  if (!a) return;
+  const mat = new THREE.MeshPhysicalMaterial({ color: S.schleife, roughness: .45, sheen: 1, sheenRoughness: .35 });
+  bow = new THREE.Group();
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), mat); knot.scale.set(1.25, 1.05, .7); bow.add(knot);
+  for (const s of [-1, 1]) {
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(2.3, .62, 14, 40), mat);
+    loop.scale.set(1, .52, .5); loop.position.set(s * 2.9, .25, -.15); loop.rotation.z = s * .12; bow.add(loop);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(1.7, 7.5, .22), mat);
+    tail.position.set(s * 1.2, -3.9, .05); tail.rotation.z = s * .2; bow.add(tail);
+  }
+  bow.traverse(c => { if (c.isMesh) c.castShadow = true; });
+  bow.position.copy(a.point).addScaledVector(a.normal, .9);
+  bow.lookAt(a.point.clone().addScaledVector(a.normal, 10));
+  group.add(bow);
+}
+
+// ---------------------------------------------------------------- apply selection
+function apply(rebuild = {}) {
+  if (!D) return;
+  M.dress.material.color.set(S.kleid);
+  M.belt.material.color.set(S.guertel); M.belt.visible = S.guertel_an;
+  for (const t of piping) { t.material.color.set(S.paspel); t.visible = S.paspel_an; }
+  if (rebuild.bow !== false) buildBow(); else if (bow) bow.children[0].material.color.set(S.schleife);
+  if (rebuild.decal !== false) buildDecal();
+  syncUI(); remember();
+}
+
+// ---------------------------------------------------------------- camera / orbit
+const tgt = new THREE.Vector3(); let az = .35, el = .06, dist = 400, auto = null;
+function place() { camera.position.set(tgt.x + dist * Math.cos(el) * Math.sin(az), tgt.y + dist * Math.sin(el), tgt.z + dist * Math.cos(el) * Math.cos(az)); camera.lookAt(tgt); }
+function fullDist(aspect) { const t = Math.tan(15 * Math.PI / 180), top = D.levels.neck_top + 6;
+  return Math.max((top / 2) / t * 1.08, D.halfwidth / (t * aspect) * 1.05 + D.halfwidth * .6); }
+function frame(whole) { if (!D) return; const top = D.levels.neck_top + 6;
+  tgt.set(0, top / 2, 0); dist = fullDist(camera.aspect);
+  if (whole) { az = .35; el = .06; } place(); }
+function focusMono() { if (!monoAnchor) return; const n = monoAnchor.normal;
+  tgt.copy(monoAnchor.point); dist = Math.max(28, S.mono_size * 7);
+  az = Math.atan2(n.x, n.z); el = Math.max(-.3, Math.min(.5, Math.asin(Math.max(-1, Math.min(1, n.y))) + .08)); place(); }
+const ptrs = new Map(); let pinch = 0;
+cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); });
+cv.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) return; const [px, py] = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]); if (pinch) dist = Math.max(20, Math.min(1200, dist * pinch / d)); pinch = d; place(); return; }
+  az -= (e.clientX - px) * .008; el = Math.max(-.45, Math.min(1.2, el + (e.clientY - py) * .006)); place(); });
+const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; };
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+cv.addEventListener("wheel", e => { dist = Math.max(20, Math.min(1200, dist * (1 + Math.sign(e.deltaY) * .08))); place(); e.preventDefault(); }, { passive: false });
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.view === "mono") { if (!S.mono_an) { pushHistory(); S.mono_an = true; apply(); } focusMono(); return; }
+  frame(false); az = { front: 0, side: Math.PI / 2, back: Math.PI }[b.dataset.view]; el = .06; place(); }));
+
+function resize() { const r = $("stage").getBoundingClientRect(); renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(r.height, 1); camera.updateProjectionMatrix(); place(); }
+const ro = new ResizeObserver(resize); ro.observe($("stage"));
+(function loop() { renderer.render(scene, camera); requestAnimationFrame(loop); })();
+
+// ---------------------------------------------------------------- loading
+async function fetchProgress(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+  if (!r.body) return r.json();
+  const reader = r.body.getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); n += value.length;
+    $("loading").textContent = `Lade Modell … ${(n / 1e6).toFixed(1).replace(".", ",")} MB`; }
+  return JSON.parse(await new Blob(parts).text());
+}
+async function loadDesign(key) {
+  $("loading").hidden = false; $("loading").textContent = "Lade Modell …";
+  try { cache[key] ||= await fetchProgress(`data/${key}.json`); }
+  catch (e) { $("loading").textContent = "Das Modell konnte nicht geladen werden."; return; }
+  const old = D; D = cache[key];
+  if (S && old && old !== D) { // keep what was chosen; values never touched follow the new model's defaults
+    const o = defaults(old), n = defaults(D), next = { ...S, design: key };
+    for (const k in n) if (k !== "design" && S[k] === o[k]) next[k] = n[k];
+    S = sanitize(next, D);
+  } else S = sanitize(S || (() => { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } })(), D);
+  document.querySelectorAll("#modell button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === key));
+  buildScene(D); apply(); $("loading").hidden = true; resize(); frame(true);
+}
+
+// ---------------------------------------------------------------- UI: targets, wheel, presets
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+$("targets").innerHTML = TARGETS.map(([k, n]) => `<button class="chip" role="radio" data-k="${k}"><span class="dot"></span>${n}</button>`).join("");
+$("presets").innerHTML = COLORS.slice(0, 16).map(([n, h]) => `<button style="background:${h}" data-h="${h}" title="${n}" aria-label="${n}"></button>`).join("");
+$("pos").innerHTML = POSITIONS.map(([k, n]) => `<button class="chip" role="radio" data-k="${k}">${n}</button>`).join("");
+$("stil").innerHTML = STILE.map(([k, n]) => `<button class="chip" role="radio" data-k="${k}">${n}</button>`).join("");
+$("yarns").innerHTML = YARNS.map((y, i) => `<button class="chip" role="radio" data-i="${i}"><span class="dot${y.met ? " met" : ""}" style="background-color:${y.hex}"></span>${esc(y.name)}</button>`).join("");
+
+const wcv = $("wheelcv"), wx = wcv.getContext("2d");
+let hsv = [0, 1, .8];
+function drawWheel() {
+  const s = wcv.width, r = s / 2, img = wx.createImageData(s, s);
+  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+    const dx = x - r + .5, dy = y - r + .5, d = Math.hypot(dx, dy) / r, o = (y * s + x) * 4;
+    if (d > 1) { img.data[o + 3] = 0; continue; }
+    const [R, G, B] = hsv2rgb((Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360, d, hsv[2]);
+    img.data[o] = R; img.data[o + 1] = G; img.data[o + 2] = B; img.data[o + 3] = d > .985 ? 255 * (1 - d) / .015 : 255;
+  }
+  wx.putImageData(img, 0, 0);
+}
+function placeMarker() { const a = hsv[0] * Math.PI / 180, mk = $("mk");
+  mk.style.left = (100 + Math.cos(a) * hsv[1] * 100) + "px"; mk.style.top = (100 + Math.sin(a) * hsv[1] * 100) + "px";
+  mk.style.background = rgb2hex(hsv2rgb(...hsv)); }
+function loadTarget() { hsv = rgb2hsv(hex2rgb(S[target])); $("val").value = Math.round(hsv[2] * 100); drawWheel(); placeMarker(); syncUI(); }
+let rafPending = false;
+function setColor(hex, live) {
+  if (S[target] === hex) return; S[target] = hex;
+  if (target === "garn") { S.garn_met = false; S.garn_name = "Eigene Farbe (" + colorName(hex) + ")"; }
+  if (rafPending) return; rafPending = true;
+  requestAnimationFrame(() => { rafPending = false; apply({ decal: target === "garn", bow: false }); });
+}
+function fromWheel(e) {
+  const r = $("wheel").getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+  hsv[0] = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360; hsv[1] = Math.min(1, Math.hypot(dx, dy) / (r.width / 2));
+  placeMarker(); setColor(rgb2hex(hsv2rgb(...hsv)), true);
+}
+const wheel = $("wheel"); let wdrag = false;
+wheel.addEventListener("pointerdown", e => { wdrag = true; wheel.setPointerCapture(e.pointerId); pushHistory(); fromWheel(e); });
+wheel.addEventListener("pointermove", e => { if (wdrag) fromWheel(e); });
+wheel.addEventListener("pointerup", () => { wdrag = false; });
+wheel.addEventListener("keydown", e => { const st = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, .04], ArrowDown: [0, -.04] }[e.key];
+  if (!st) return; e.preventDefault(); pushHistory(); hsv[0] = (hsv[0] + st[0] + 360) % 360; hsv[1] = Math.max(0, Math.min(1, hsv[1] + st[1])); placeMarker(); setColor(rgb2hex(hsv2rgb(...hsv))); });
+$("val").addEventListener("pointerdown", pushHistory);
+$("val").addEventListener("keydown", pushHistory);
+$("val").addEventListener("input", e => { hsv[2] = e.target.value / 100; drawWheel(); placeMarker(); setColor(rgb2hex(hsv2rgb(...hsv)), true); });
+$("hex").addEventListener("change", e => { let v = e.target.value.trim(); if (!v.startsWith("#")) v = "#" + v;
+  if (HEX.test(v)) { pushHistory(); setColor(v.toLowerCase()); loadTarget(); } else e.target.value = S[target]; });
+$("presets").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pushHistory(); setColor(b.dataset.h); loadTarget(); });
+$("targets").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; target = b.dataset.k; loadTarget();
+  const need = { guertel: "guertel_an", schleife: "schleife_an", paspel: "paspel_an", garn: "mono_an" }[target];
+  if (need && !S[need]) { pushHistory(); S[need] = true; apply(); } });
+
+// toggles and monogram options
+document.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => { pushHistory(); S[b.dataset.t] = !S[b.dataset.t];
+  apply({ decal: b.dataset.t === "mono_an" || (b.dataset.t === "guertel_an" && S.mono_pos === "guertel"), bow: true }); }));
+$("pos").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pushHistory(); S.mono_pos = b.dataset.k; S.mono_an = true; apply({ bow: false }); focusMono(); });
+$("stil").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pushHistory(); S.mono_stil = b.dataset.k; apply({ bow: false }); });
+$("yarns").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const y = YARNS[+b.dataset.i];
+  pushHistory(); Object.assign(S, { garn: y.hex, garn_met: y.met, garn_name: y.name, mono_an: true }); if (target === "garn") loadTarget(); apply({ bow: false }); });
+$("size").addEventListener("pointerdown", pushHistory);
+$("size").addEventListener("input", e => { S.mono_size = +e.target.value; $("sizeout").textContent = `${String(S.mono_size).replace(".", ",")} cm breit`;
+  if (!rafPending) { rafPending = true; requestAnimationFrame(() => { rafPending = false; apply({ bow: false }); }); } });
+
+$("undo").addEventListener("click", undo);
+function undo() { if (!history.length) return; const prev = JSON.parse(history.pop()); $("undo").disabled = !history.length;
+  const designChanged = prev.design !== S.design; S = sanitize(prev, cache[prev.design] || D);
+  if (designChanged && cache[prev.design]) { D = cache[prev.design]; buildScene(D); } apply(); loadTarget(); }
+addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "z" && $("detail").hidden && document.activeElement !== $("hex")) { e.preventDefault(); undo(); } });
+$("reset").addEventListener("click", () => { pushHistory(); S = defaults(D); apply(); loadTarget(); frame(true); });
+$("modell").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.dataset.d === S.design) return; pushHistory(); loadDesign(b.dataset.d); });
+
+function syncUI() {
+  document.querySelectorAll("#modell button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === S.design));
+  document.querySelectorAll("#targets .chip").forEach(b => { b.setAttribute("aria-checked", b.dataset.k === target); b.querySelector(".dot").style.background = S[b.dataset.k]; });
+  document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-checked", !!S[b.dataset.t]));
+  document.querySelectorAll("#pos .chip").forEach(b => b.setAttribute("aria-checked", b.dataset.k === S.mono_pos));
+  document.querySelectorAll("#stil .chip").forEach(b => b.setAttribute("aria-checked", b.dataset.k === S.mono_stil));
+  document.querySelectorAll("#yarns .chip").forEach(b => b.setAttribute("aria-checked", YARNS[+b.dataset.i].name === S.garn_name));
+  document.querySelectorAll("#presets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.h === S[target]));
+  $("big").style.background = S[target]; $("cname").textContent = colorName(S[target]);
+  if (document.activeElement !== $("hex")) $("hex").value = S[target];
+  $("size").value = S.mono_size; $("sizeout").textContent = `${String(S.mono_size).replace(".", ",")} cm breit`;
+  $("monoopts").style.opacity = S.mono_an ? 1 : .5;
+  const rows = summary();
+  $("sum").innerHTML = rows.map(([k, v, h]) => `<dt>${esc(k)}</dt><dd>${h ? `<span class="dot" style="background:${h}"></span>` : ""}${esc(v)}</dd>`).join("");
+}
+function summary() {
+  const c = k => `${colorName(S[k])} ${S[k]}`;
+  return [
+    ["Modell", `${D.label} · ${D.short}`], ["Stoff", `${D.fabric.name}, ${c("kleid")}`, S.kleid],
+    ["Gürtel", S.guertel_an ? c("guertel") : "ohne", S.guertel_an && S.guertel],
+    ["Schleife", S.schleife_an ? c("schleife") : "ohne", S.schleife_an && S.schleife],
+    ["Paspel", S.paspel_an ? c("paspel") : "ohne", S.paspel_an && S.paspel],
+    ["Monogramm", S.mono_an ? `W, ${POSITIONS.find(p => p[0] === S.mono_pos)[1]}, ${String(S.mono_size).replace(".", ",")} cm, ${STILE.find(p => p[0] === S.mono_stil)[1]}` : "ohne"],
+    ["Garn", S.mono_an ? `${S.garn_name} ${S.garn}` : "–", S.mono_an && S.garn]];
+}
+
+// ---------------------------------------------------------------- final selection + detail render
+let db = null;
+(async () => { try { db = await claude.use("db"); } catch (e) { db = null; }
+  if (!db) return;
+  $("finalnote").textContent = "Die abgeschlossene Auswahl wird gespeichert, damit sie für den endgültigen Render abrufbar ist.";
+  try { const snap = await db.doc("auswahl/final").get();
+    if (snap.exists) { const data = snap.data(), when = typeof data.gespeichert === "string" ? new Date(data.gespeichert) : null;
+      const box = $("savedHint"); box.hidden = false;
+      box.innerHTML = `Abgeschlossene Auswahl${when && !isNaN(when) ? " vom " + esc(when.toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })) : ""} gefunden.<br><button class="tool" id="loadSaved">Laden</button> <button class="tool" id="hideSaved">Ausblenden</button>`;
+      $("hideSaved").onclick = () => box.hidden = true;
+      $("loadSaved").onclick = async () => { const key = data.auswahl?.design === "etui" ? "etui" : "new-look"; pushHistory();
+        if (key !== D.design) { S = null; await loadDesign(key); }
+        S = sanitize(data.auswahl, cache[key]); apply(); loadTarget(); box.hidden = true; };
+    } } catch (e) { /* no saved selection reachable: start fresh */ }
+})();
+
+const stills = [];
+async function renderStills() {
+  const L = D.levels, prev = { az, el, dist, t: tgt.clone(), pr: renderer.getPixelRatio() };
+  const size = renderer.getSize(new THREE.Vector2());
+  renderer.shadowMap.enabled = true; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
+  renderer.setPixelRatio(1); renderer.setSize(1440, 1800, false); camera.aspect = 1440 / 1800; camera.updateProjectionMatrix();
+  const top = L.neck_top + 6, full = fullDist(1440 / 1800);
+  const shots = [
+    ["Gesamtansicht", "Schräg von vorne, mit Licht und Schatten", () => { tgt.set(0, top / 2, 0); dist = full; az = .38; el = .05; }],
+    ["Rücken", "Rückenausschnitt und Silhouette", () => { tgt.set(0, top / 2, 0); dist = full; az = Math.PI - .35; el = .05; }],
+    ["Monogramm", S.mono_an ? `W in ${S.garn_name}, ${STILE.find(p => p[0] === S.mono_stil)[1]}` : "kein Monogramm gewählt", () => {
+      if (S.mono_an && monoAnchor) { focusMono(); dist = Math.max(16, S.mono_size * 4.2); }
+      else { tgt.set(0, L.bust + 4, 8); dist = 60; az = .2; el = .1; } }],
+    ["Ausschnitt", S.paspel_an ? `U-Boot-Ausschnitt mit Paspel in ${colorName(S.paspel)}` : "U-Boot-Ausschnitt", () => { tgt.set(0, L.snp - 6, 4); dist = 70; az = .3; el = .22; }],
+    ["Taille", [S.guertel_an && "Gürtel in " + colorName(S.guertel), S.schleife_an && "Schleife in " + colorName(S.schleife)].filter(Boolean).join(", ") || "Taillennaht", () => {
+      const a = hit(S.guertel_an ? M.belt : M.dress, new THREE.Vector3(0, L.waist, 300), new THREE.Vector3(0, L.waist, 0));
+      tgt.set(0, L.waist, a ? a.point.z - 4 : 10); dist = 58; az = .42; el = .2; }],
+    ["Stoff und Saum", `${D.fabric.name}, ${colorName(S.kleid)}, Webbild und Faltenwurf`, () => {
+      const a = radialHit(M.dress, 75, D.hem_h + 10);
+      if (a) { tgt.copy(a.point); dist = 48; az = Math.atan2(a.normal.x, a.normal.z) + .25; el = .32; }
+      else { tgt.set(0, D.hem_h + 14, 20); dist = 95; az = .7; el = .12; } }],
+  ];
+  stills.length = 0;
+  for (let i = 0; i < shots.length; i++) {
+    $("dstatus").textContent = `Render ${i + 1} von ${shots.length} …`;
+    shots[i][2](); place(); renderer.render(scene, camera);
+    stills.push({ title: shots[i][0], text: shots[i][1], url: cv.toDataURL("image/jpeg", .92) });
+    await new Promise(r => setTimeout(r, 30));
+  }
+  renderer.shadowMap.enabled = false; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
+  renderer.setPixelRatio(prev.pr); renderer.setSize(size.x, size.y, false); camera.aspect = size.x / size.y; camera.updateProjectionMatrix();
+  az = prev.az; el = prev.el; dist = prev.dist; tgt.copy(prev.t); place();
+}
+
+function selectionRecord() {
+  return { schema: "dresswork/selection/v1", gespeichert: new Date().toISOString(), messsatz: D.measurements_label,
+    auswahl: { ...S }, namen: Object.fromEntries(["kleid", "guertel", "schleife", "paspel", "garn"].map(k => [k, colorName(S[k])])) };
+}
+function yamlText(rec) {
+  const a = rec.auswahl, line = (k, v) => `  ${k}: ${typeof v === "string" ? JSON.stringify(v) : v}`;
+  return [`# Auswahl aus dem Konfigurator, ${rec.gespeichert}`, `schema: dresswork/selection/v1`, `design: ${a.design}`, `farben:`,
+    line("kleid", a.kleid), line("guertel", a.guertel_an ? a.guertel : null), line("schleife", a.schleife_an ? a.schleife : null),
+    line("paspel", a.paspel_an ? a.paspel : null), `monogramm:`, line("aktiv", a.mono_an), line("zeichen", "W"),
+    line("position", a.mono_pos), line("breite_cm", a.mono_size), line("stickart", a.mono_stil),
+    line("garn", a.garn_name), line("garn_farbe", a.garn), line("metallic", a.garn_met)].join("\n").replace(/: null/g, ": ~");
+}
+
+let lastRec = null;
+$("final").addEventListener("click", async () => {
+  const btn = $("final"); btn.disabled = true; btn.textContent = "Wird erstellt …";
+  lastRec = selectionRecord();
+  $("detail").hidden = false; document.body.style.overflow = "hidden"; $("strip").innerHTML = "";
+  await renderStills();
+  $("strip").innerHTML = stills.map((s, i) => `<figure data-i="${i}"><img src="${s.url}" alt="${esc(s.title)}: ${esc(s.text)}"><figcaption><b>${esc(s.title)}</b>${esc(s.text)}</figcaption></figure>`).join("");
+  $("spectab").innerHTML = summary().map(([k, v, h]) => `<tr><td>${esc(k)}</td><td>${h ? `<span class="dot" style="display:inline-block;vertical-align:-3px;margin-right:6px;background:${h}"></span>` : ""}${esc(v)}</td></tr>`).join("")
+    + `<tr><td>Maßsatz</td><td>${esc(D.measurements_label)}</td></tr>`;
+  $("specfile").textContent = `specs/designs/${D.design}.yaml`;
+  $("yaml").textContent = yamlText(lastRec);
+  let msg = "Ansichten und Auswahl sind bereit zum Herunterladen.";
+  if (db) { try { await db.doc("auswahl/final").set(lastRec); try { await db.collection("auswahl-verlauf").add(lastRec); } catch (e) {}
+      msg = "Gespeichert – abrufbar für den endgültigen Render."; }
+    catch (e) { msg = e?.code === "quota_exceeded" ? "Speicher voll – Auswahl nicht gespeichert." : "Speichern nicht möglich (nur Lesezugriff?)."; } }
+  $("dstatus").textContent = msg; btn.disabled = false; btn.textContent = "Auswahl abschließen und Detail-Render erstellen";
+  $("strip").focus();
+});
+$("dback").addEventListener("click", () => { $("detail").hidden = true; document.body.style.overflow = ""; });
+const current = () => { const st = $("strip"), w = st.firstElementChild?.getBoundingClientRect().width || 1; return Math.round(st.scrollLeft / (w + 16)); };
+const go = d => { const st = $("strip"), f = st.children[Math.max(0, Math.min(st.children.length - 1, current() + d))]; f?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" }); };
+$("prev").onclick = () => go(-1); $("next").onclick = () => go(1);
+$("strip").addEventListener("keydown", e => { if (e.key === "ArrowRight") { go(1); e.preventDefault(); } if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); } });
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("yaml").textContent); $("copy").textContent = "Kopiert ✓"; } catch (e) { $("copy").textContent = "Kopieren nicht möglich"; } setTimeout(() => $("copy").textContent = "Kopieren", 1800); });
+function downloadBlob(filename, blob) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = filename; a.hidden = true;
+  document.body.append(a);
+  try { a.click(); } finally { a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+}
+$("saveimg").addEventListener("click", async () => { const s = stills[current()]; if (!s) return;
+  try {
+    const blob = await (await fetch(s.url)).blob();
+    downloadBlob(`kleid-${D.design}-${s.title.toLowerCase().replace(/[^a-zäöüß]+/g, "-")}.jpg`, blob);
+  } catch (e) { $("dstatus").textContent = "Die Ansicht konnte nicht heruntergeladen werden."; }
+});
+$("savejson").addEventListener("click", () => { if (!lastRec) return;
+  downloadBlob(`auswahl-${D.design}.json`, new Blob([JSON.stringify(lastRec, null, 2)], { type: "application/json;charset=utf-8" }));
+});
+
+// ---------------------------------------------------------------- start
+setStageColor();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", setStageColor);
+new MutationObserver(setStageColor).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+const startKey = (() => { try { return JSON.parse(localStorage.getItem(LS) || "{}").design === "etui" ? "etui" : "new-look"; } catch (e) { return "new-look"; } })();
+S = null;
+loadDesign(startKey).then(() => loadTarget());
+window.__konfig = { get S() { return S; }, ready: () => !!D && $("loading").hidden };
+}
+</script>
+</body>
+</html>

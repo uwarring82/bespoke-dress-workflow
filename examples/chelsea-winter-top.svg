@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<title>Chelsea winter top - A4 1:1 original prototype pattern</title>
+<desc>Five pieces, included seam and hem allowances. Print at actual size. Verify 50 mm square. Illustrations and sources are in the accompanying PDF.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#5d6468" stroke-width="1.5"/></marker></defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<text x="14.000" y="15.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3" font-weight="normal">DRESSWORK / CHELSEA 01</text>
+<text x="14.000" y="25.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="6" font-weight="bold">Winter long-sleeve top</text>
+<text x="14.000" y="33.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3.2" font-weight="normal">A4 | 100% actual size | v0.2 | reference specimen: 139 mm</text>
+<text x="14.000" y="43.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3.3" font-weight="bold">Print without Fit / Shrink. Check both calibration marks below.</text>
+<text x="14.000" y="49.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3" font-weight="normal">Original prototype: confirm your doll measurements and test in scrap knit first.</text>
+<text x="14.000" y="55.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3" font-weight="normal">Cut each of A-E once, single layer; allowances are already included.</text>
+<g id="piece-A">
+<text x="20.000" y="67.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3.3" font-weight="bold">A / Front</text>
+<polyline points="34.01387,72.00000 21.00463,72.00000 21.00463,91.91673 20.00000,110.00000 20.22222,114.00000 65.28703,114.00000 65.50925,110.00000 64.50463,91.91673 64.50463,72.00000 51.49538,72.00000 49.74703,73.96690 49.49569,74.24068 49.24556,74.50420 48.99672,74.75749 48.74923,75.00056 48.50316,75.23345 48.25860,75.45618 48.01561,75.66879 47.77428,75.87133 47.53468,76.06387 47.29689,76.24646 47.06098,76.41918 46.82702,76.58212 46.59507,76.73537 46.36520,76.87904 46.13744,77.01325 45.91184,77.13814 45.68842,77.25384 45.46718,77.36051 45.24813,77.45830 45.03122,77.54739 44.81641,77.62794 44.60363,77.70013 44.39276,77.76415 44.18369,77.82015 43.97625,77.86830 43.77028,77.90876 43.56558,77.94166 43.36191,77.96712 43.15903,77.98523 42.95669,77.99607 42.75463,77.99968 42.55256,77.99607 42.35022,77.98523 42.14735,77.96712 41.94368,77.94166 41.73897,77.90876 41.53300,77.86830 41.32557,77.82015 41.11649,77.76415 40.90563,77.70013 40.69284,77.62794 40.47803,77.54739 40.26113,77.45830 40.04207,77.36051 39.82084,77.25384 39.59742,77.13814 39.37181,77.01325 39.14406,76.87904 38.91418,76.73537 38.68223,76.58212 38.44827,76.41918 38.21236,76.24646 37.97457,76.06387 37.73497,75.87133 37.49364,75.66879 37.25065,75.45618 37.00609,75.23345 36.76003,75.00056 36.51253,74.75749 36.26369,74.50420 36.01356,74.24068 35.76222,73.96690 34.01387,72.00000" stroke="#263440" stroke-width="0.35"/>
+<polyline points="34.00463,75.00000 24.00463,75.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="51.50463,75.00000 61.50463,75.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="24.00463,75.00000 24.00463,92.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="61.50463,75.00000 61.50463,92.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="24.00463,92.00000 23.00463,110.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="61.50463,92.00000 62.50463,110.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="23.00463,110.00000 23.22685,114.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="62.50463,110.00000 62.28240,114.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="51.50463,75.00000 51.23119,75.30762 50.95775,75.60547 50.68431,75.89355 50.41088,76.17188 50.13744,76.44043 49.86400,76.69922 49.59056,76.94824 49.31713,77.18750 49.04369,77.41699 48.77025,77.63672 48.49681,77.84668 48.22338,78.04688 47.94994,78.23730 47.67650,78.41797 47.40306,78.58887 47.12963,78.75000 46.85619,78.90137 46.58275,79.04297 46.30931,79.17480 46.03588,79.29688 45.76244,79.40918 45.48900,79.51172 45.21556,79.60449 44.94213,79.68750 44.66869,79.76074 44.39525,79.82422 44.12181,79.87793 43.84838,79.92188 43.57494,79.95605 43.30150,79.98047 43.02806,79.99512 42.75463,80.00000 42.48119,79.99512 42.20775,79.98047 41.93431,79.95605 41.66088,79.92188 41.38744,79.87793 41.11400,79.82422 40.84056,79.76074 40.56713,79.68750 40.29369,79.60449 40.02025,79.51172 39.74681,79.40918 39.47338,79.29688 39.19994,79.17480 38.92650,79.04297 38.65306,78.90137 38.37963,78.75000 38.10619,78.58887 37.83275,78.41797 37.55931,78.23730 37.28588,78.04688 37.01244,77.84668 36.73900,77.63672 36.46556,77.41699 36.19213,77.18750 35.91869,76.94824 35.64525,76.69922 35.37181,76.44043 35.09838,76.17188 34.82494,75.89355 34.55150,75.60547 34.27806,75.30762 34.00463,75.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<polyline points="23.00463,110.00000 62.50463,110.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<line x1="42.75462606288666" y1="88.0" x2="42.75462606288666" y2="99.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="44.755" y="93.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">grain</text>
+<line x1="37.75462606288666" y1="103.0" x2="47.75462606288666" y2="103.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="37.755" y="107.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">stretch</text>
+<circle cx="24.004626062886658" cy="75.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="25.305" y="74.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">S</text>
+<circle cx="61.50462606288666" cy="75.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="62.805" y="74.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">S</text>
+<circle cx="24.004626062886658" cy="92.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="25.305" y="91.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">U</text>
+<circle cx="61.50462606288666" cy="92.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="62.805" y="91.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">U</text>
+<text x="20.000" y="119.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.7" font-weight="normal">cut 1 / no extra allowance</text>
+</g>
+<g id="piece-B">
+<text x="85.000" y="67.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3.3" font-weight="bold">B / Back</text>
+<polyline points="85.00000,75.00000 92.99643,75.00000 93.12243,74.99955 93.24487,74.99824 93.36731,74.99605 93.48976,74.99299 93.61221,74.98905 93.73468,74.98424 93.85716,74.97856 93.97965,74.97199 94.10216,74.96456 94.22469,74.95624 94.34725,74.94705 94.46982,74.93698 94.59243,74.92603 94.71506,74.91421 94.83772,74.90151 94.96041,74.88792 95.08313,74.87346 95.20590,74.85811 95.32869,74.84189 95.45153,74.82478 95.57441,74.80678 95.69734,74.78791 95.82031,74.76814 95.94332,74.74749 96.06639,74.72596 96.18951,74.70353 96.31267,74.68022 96.43590,74.65601 96.55917,74.63092 96.68251,74.60493 96.80590,74.57805 96.92935,74.55027 97.05287,74.52160 97.17645,74.49203 97.30009,74.46156 97.42380,74.43019 97.54757,74.39792 97.67141,74.36475 97.79533,74.33067 97.91931,74.29569 98.04337,74.25980 98.16749,74.22301 98.29170,74.18530 98.41597,74.14669 98.54033,74.10716 98.66476,74.06672 98.78927,74.02537 98.91385,73.98310 99.03852,73.93991 99.16327,73.89580 99.28810,73.85077 99.41301,73.80483 99.53800,73.75795 99.66307,73.71016 99.78823,73.66143 99.91347,73.61179 100.03880,73.56121 100.16421,73.50970 100.28971,73.45726 100.41529,73.40389 100.54096,73.34958 100.66671,73.29434 100.79256,73.23816 103.52235,72.00000 114.75000,72.00000 114.75000,91.91673 115.75463,110.00000 115.53240,114.00000 85.00000,114.00000 85.00000,75.00000" stroke="#263440" stroke-width="0.35"/>
+<polyline points="101.75000,75.00000 111.75000,75.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="111.75000,75.00000 111.75000,92.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="111.75000,92.00000 112.75000,110.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="112.75000,110.00000 112.52778,114.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="90.00000,77.00000 93.00000,77.00000 93.13672,76.99951 93.27344,76.99805 93.41016,76.99561 93.54688,76.99219 93.68359,76.98779 93.82031,76.98242 93.95703,76.97607 94.09375,76.96875 94.23047,76.96045 94.36719,76.95117 94.50391,76.94092 94.64062,76.92969 94.77734,76.91748 94.91406,76.90430 95.05078,76.89014 95.18750,76.87500 95.32422,76.85889 95.46094,76.84180 95.59766,76.82373 95.73438,76.80469 95.87109,76.78467 96.00781,76.76367 96.14453,76.74170 96.28125,76.71875 96.41797,76.69482 96.55469,76.66992 96.69141,76.64404 96.82812,76.61719 96.96484,76.58936 97.10156,76.56055 97.23828,76.53076 97.37500,76.50000 97.51172,76.46826 97.64844,76.43555 97.78516,76.40186 97.92188,76.36719 98.05859,76.33154 98.19531,76.29492 98.33203,76.25732 98.46875,76.21875 98.60547,76.17920 98.74219,76.13867 98.87891,76.09717 99.01562,76.05469 99.15234,76.01123 99.28906,75.96680 99.42578,75.92139 99.56250,75.87500 99.69922,75.82764 99.83594,75.77930 99.97266,75.72998 100.10938,75.67969 100.24609,75.62842 100.38281,75.57617 100.51953,75.52295 100.65625,75.46875 100.79297,75.41357 100.92969,75.35742 101.06641,75.30029 101.20312,75.24219 101.33984,75.18311 101.47656,75.12305 101.61328,75.06201 101.75000,75.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<polyline points="90.00000,110.00000 112.75000,110.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<polyline points="90.00000,77.00000 90.00000,110.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<polyline points="93.00000,77.00000 93.00000,110.00000" stroke="#707070" stroke-width="0.2" stroke-dasharray=".5 1"/>
+<line x1="106.75" y1="88.0" x2="106.75" y2="99.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="98.750" y="93.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">grain</text>
+<line x1="95.37731303144332" y1="103.0" x2="105.37731303144332" y2="103.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="95.377" y="107.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">stretch</text>
+<circle cx="111.75" cy="75.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="113.050" y="74.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">S</text>
+<circle cx="111.75" cy="92.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="113.050" y="91.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">U</text>
+<text x="85.000" y="119.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.7" font-weight="normal">cut 1 / no extra allowance</text>
+</g>
+<g id="piece-C">
+<text x="134.000" y="67.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3.3" font-weight="bold">C / Back (mirror)</text>
+<polyline points="164.75463,75.00000 156.75820,75.00000 156.63219,74.99955 156.50976,74.99824 156.38732,74.99605 156.26487,74.99299 156.14241,74.98905 156.01995,74.98424 155.89747,74.97856 155.77497,74.97199 155.65246,74.96456 155.52993,74.95624 155.40738,74.94705 155.28480,74.93698 155.16220,74.92603 155.03957,74.91421 154.91691,74.90151 154.79422,74.88792 154.67149,74.87346 154.54873,74.85811 154.42593,74.84189 154.30309,74.82478 154.18021,74.80678 154.05729,74.78791 153.93432,74.76814 153.81130,74.74749 153.68824,74.72596 153.56512,74.70353 153.44195,74.68022 153.31873,74.65601 153.19545,74.63092 153.07212,74.60493 152.94873,74.57805 152.82527,74.55027 152.70176,74.52160 152.57818,74.49203 152.45454,74.46156 152.33083,74.43019 152.20706,74.39792 152.08321,74.36475 151.95930,74.33067 151.83532,74.29569 151.71126,74.25980 151.58713,74.22301 151.46293,74.18530 151.33865,74.14669 151.21430,74.10716 151.08987,74.06672 150.96536,74.02537 150.84077,73.98310 150.71610,73.93991 150.59136,73.89580 150.46653,73.85077 150.34162,73.80483 150.21663,73.75795 150.09155,73.71016 149.96640,73.66143 149.84115,73.61179 149.71583,73.56121 149.59042,73.50970 149.46492,73.45726 149.33934,73.40389 149.21367,73.34958 149.08791,73.29434 148.96207,73.23816 146.23227,72.00000 135.00463,72.00000 135.00463,91.91673 134.00000,110.00000 134.22222,114.00000 164.75463,114.00000 164.75463,75.00000" stroke="#263440" stroke-width="0.35"/>
+<polyline points="148.00463,75.00000 138.00463,75.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="138.00463,75.00000 138.00463,92.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="138.00463,92.00000 137.00463,110.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="137.00463,110.00000 137.22685,114.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="159.75463,77.00000 156.75463,77.00000 156.61791,76.99951 156.48119,76.99805 156.34447,76.99561 156.20775,76.99219 156.07103,76.98779 155.93431,76.98242 155.79759,76.97607 155.66088,76.96875 155.52416,76.96045 155.38744,76.95117 155.25072,76.94092 155.11400,76.92969 154.97728,76.91748 154.84056,76.90430 154.70384,76.89014 154.56713,76.87500 154.43041,76.85889 154.29369,76.84180 154.15697,76.82373 154.02025,76.80469 153.88353,76.78467 153.74681,76.76367 153.61009,76.74170 153.47338,76.71875 153.33666,76.69482 153.19994,76.66992 153.06322,76.64404 152.92650,76.61719 152.78978,76.58936 152.65306,76.56055 152.51634,76.53076 152.37963,76.50000 152.24291,76.46826 152.10619,76.43555 151.96947,76.40186 151.83275,76.36719 151.69603,76.33154 151.55931,76.29492 151.42259,76.25732 151.28588,76.21875 151.14916,76.17920 151.01244,76.13867 150.87572,76.09717 150.73900,76.05469 150.60228,76.01123 150.46556,75.96680 150.32884,75.92139 150.19213,75.87500 150.05541,75.82764 149.91869,75.77930 149.78197,75.72998 149.64525,75.67969 149.50853,75.62842 149.37181,75.57617 149.23509,75.52295 149.09838,75.46875 148.96166,75.41357 148.82494,75.35742 148.68822,75.30029 148.55150,75.24219 148.41478,75.18311 148.27806,75.12305 148.14134,75.06201 148.00463,75.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<polyline points="159.75463,110.00000 137.00463,110.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<polyline points="159.75463,77.00000 159.75463,110.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<polyline points="156.75463,77.00000 156.75463,110.00000" stroke="#707070" stroke-width="0.2" stroke-dasharray=".5 1"/>
+<line x1="143.00462606288664" y1="88.0" x2="143.00462606288664" y2="99.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="145.005" y="93.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">grain</text>
+<line x1="144.37731303144332" y1="103.0" x2="154.37731303144332" y2="103.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="144.377" y="107.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">stretch</text>
+<circle cx="138.00462606288664" cy="75.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="139.305" y="74.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">S</text>
+<circle cx="138.00462606288664" cy="92.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="139.305" y="91.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">U</text>
+<text x="134.000" y="119.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.7" font-weight="normal">cut 1 / no extra allowance</text>
+</g>
+<g id="piece-D">
+<text x="24.000" y="145.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3.3" font-weight="bold">D / Sleeve</text>
+<polyline points="24.00000,150.00000 64.00000,150.00000 64.00000,192.00000 24.00000,192.00000 24.00000,150.00000" stroke="#263440" stroke-width="0.35"/>
+<polyline points="27.00000,153.00000 61.00000,153.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="27.00000,153.00000 27.00000,188.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="61.00000,153.00000 61.00000,188.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="27.00000,188.00000 61.00000,188.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<line x1="44.0" y1="166.0" x2="44.0" y2="177.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="46.000" y="171.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">grain</text>
+<line x1="39.0" y1="181.0" x2="49.0" y2="181.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="39.000" y="185.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">stretch</text>
+<circle cx="44.0" cy="153.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="45.300" y="152.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">S</text>
+<circle cx="27.0" cy="153.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="28.300" y="152.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">U</text>
+<circle cx="61.0" cy="153.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="62.300" y="152.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">U</text>
+<text x="24.000" y="197.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.7" font-weight="normal">cut 1 / no extra allowance</text>
+</g>
+<g id="piece-E">
+<text x="84.000" y="145.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3.3" font-weight="bold">E / Sleeve (mirror)</text>
+<polyline points="124.00000,150.00000 84.00000,150.00000 84.00000,192.00000 124.00000,192.00000 124.00000,150.00000" stroke="#263440" stroke-width="0.35"/>
+<polyline points="121.00000,153.00000 87.00000,153.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="121.00000,153.00000 121.00000,188.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="87.00000,153.00000 87.00000,188.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<polyline points="121.00000,188.00000 87.00000,188.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<line x1="104.0" y1="166.0" x2="104.0" y2="177.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="106.000" y="171.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">grain</text>
+<line x1="99.0" y1="181.0" x2="109.0" y2="181.0" stroke="#5d6468" stroke-width=".22" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="99.000" y="185.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">stretch</text>
+<circle cx="104.0" cy="153.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="105.300" y="152.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">S</text>
+<circle cx="121.0" cy="153.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="122.300" y="152.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">U</text>
+<circle cx="87.0" cy="153.0" r=".65" fill="white" stroke="#263440" stroke-width=".22"/>
+<text x="88.300" y="152.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.3" font-weight="normal">U</text>
+<text x="84.000" y="197.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.7" font-weight="normal">cut 1 / no extra allowance</text>
+</g>
+<text x="14.000" y="211.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3" font-weight="normal">S = shoulder match. U = underarm match. Dotted = true centre back.</text>
+<polyline points="14.00000,219.00000 29.00000,219.00000" stroke="#263440" stroke-width="0.35"/>
+<text x="33.000" y="220.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3" font-weight="normal">Cut line / allowances included</text>
+<polyline points="14.00000,226.00000 29.00000,226.00000" stroke="#245f84" stroke-width="0.25" stroke-dasharray="1.8 1"/>
+<text x="33.000" y="227.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3" font-weight="normal">Sewing seam: 3 mm</text>
+<polyline points="14.00000,233.00000 29.00000,233.00000" stroke="#a84f27" stroke-width="0.25" stroke-dasharray="3 1 .5 1"/>
+<text x="33.000" y="234.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3" font-weight="normal">Fold: neck 2 / hems 4 / back 5 mm</text>
+<text x="14.000" y="244.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.8" font-weight="normal">Back: match dotted centre lines for 6 mm overlap.</text>
+<text x="14.000" y="250.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.8" font-weight="normal">Keep the back open. See PDF for illustrated steps.</text>
+<rect id="calibration-square" x="145" y="220" width="50" height="50" stroke="#000" stroke-width=".3"/>
+<text x="150.000" y="241.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="3.6" font-weight="bold">50 x 50 mm</text>
+<text x="150.000" y="248.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.5" font-weight="normal">measure BOTH axes</text>
+<polyline points="15.00000,270.00000 115.00000,270.00000" stroke="#000" stroke-width="0.3"/>
+<polyline points="15.00000,268.00000 15.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="25.00000,268.00000 25.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="35.00000,268.00000 35.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="45.00000,268.00000 45.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="55.00000,268.00000 55.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="65.00000,268.00000 65.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="75.00000,268.00000 75.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="85.00000,268.00000 85.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="95.00000,268.00000 95.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="105.00000,268.00000 105.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<polyline points="115.00000,268.00000 115.00000,272.00000" stroke="#000" stroke-width="0.25"/>
+<text x="15.000" y="278.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.6" font-weight="normal">0</text>
+<text x="61.000" y="278.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.6" font-weight="normal">50</text>
+<text x="106.000" y="278.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.6" font-weight="normal">100 mm</text>
+<text x="14.000" y="287.000" fill="#263440" stroke="none" font-family="Arial,sans-serif" font-size="2.8" font-weight="normal">Print page 1 only for cutting. PDF guide: preparation, sewing, sources.</text>
+</g></svg>

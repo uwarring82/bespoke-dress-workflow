@@ -1,0 +1,16 @@
+# Real body measurements, fitting photos and personal builds never enter git.
+private/*
+!private/README.md
+
+# Build outputs are reproducible from specs + commit; regenerate, don't commit.
+build/
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+*.blend1
+.DS_Store
+
+# Generated project site (tools/build_site.py)
+site/

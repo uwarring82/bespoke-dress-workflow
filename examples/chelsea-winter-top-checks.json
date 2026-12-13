@@ -1,0 +1,148 @@
+{
+  "body": {
+    "chest": 67,
+    "collar_to_waist": 26,
+    "hip": 75,
+    "neck": 35,
+    "shoulder_to_cuff": 40,
+    "sleeve_clearance": 32,
+    "sleeve_inseam": 35,
+    "underarm_to_waist": 9
+  },
+  "calibration_line_mm": 100,
+  "calibration_square_mm": 50,
+  "cut_pieces": 5,
+  "design": {
+    "back_neck_depth": 2,
+    "back_overlap": 6,
+    "back_turnunder": 5,
+    "body_length": 35,
+    "chest_ease": 8,
+    "color": "#F3EFE4",
+    "construction": "straight sleeve attachment, full back opening, gently flared body",
+    "cuff_allowance": 4,
+    "drafting_status": "All ease, allowance, neckline and body-length choices are original unvalidated design choices. Armhole depth is inferred, not directly measured.",
+    "fabric": "thin fine-gauge stretch knit or soft cotton jersey",
+    "front_neck_depth": 5,
+    "hem_allowance": 4,
+    "hip_ease": 4,
+    "neck_turnunder": 2,
+    "seam_allowance": 3,
+    "sleeve_ease": 2
+  },
+  "dimensions": {
+    "armhole_depth": 17.0,
+    "back_fold": -3.0,
+    "back_overlap": 6.0,
+    "back_raw": -8.0,
+    "body_length": 35,
+    "closed_chest": 75.0,
+    "closed_hem": 79.0,
+    "cuff_circumference": 34.0,
+    "hem_reflected_side": 19.52777777777778,
+    "neck_half_width": 8.75,
+    "neck_opening": 38.87322960983394,
+    "quarter_chest": 18.75,
+    "quarter_hem": 19.75,
+    "sleeve_circumference": 34.0,
+    "sleeve_length": 35,
+    "source_clearance": 32
+  },
+  "input_sha256": "38dd3e537526a1cd9ded62dcc581d25f8424d8a05d652ceab852b2570a6db582",
+  "layout": [
+    {
+      "cut_bounds_mm": [
+        20,
+        72,
+        65.50925212577332,
+        114.0
+      ],
+      "piece": "A"
+    },
+    {
+      "cut_bounds_mm": [
+        85,
+        72,
+        115.75462606288666,
+        114.0
+      ],
+      "piece": "B"
+    },
+    {
+      "cut_bounds_mm": [
+        134,
+        72,
+        164.75462606288664,
+        114.0
+      ],
+      "piece": "C"
+    },
+    {
+      "cut_bounds_mm": [
+        24,
+        150,
+        64.0,
+        192.0
+      ],
+      "piece": "D"
+    },
+    {
+      "cut_bounds_mm": [
+        84,
+        150,
+        124.0,
+        192.0
+      ],
+      "piece": "E"
+    }
+  ],
+  "page_mm": [
+    210.0,
+    297.0
+  ],
+  "physical_fit_validated": false,
+  "print_scale_percent": 100,
+  "reference": {
+    "checked_date": "2026-12-13",
+    "construction_source": "https://www.phoebeandegg.com/blog/2026/4/15/k93tcdmia2npcup0ukhn6bmhjl536j",
+    "interpretation": "Sleeve circumference in the source includes the widest arm or hand as needed. It is not labelled as measured upper-arm girth here.",
+    "manufacturer_nominal_height": 152.4,
+    "manufacturer_note": "HXM95 is advertised as 6 inches; no clothing girths are specified. Do not scale by height.",
+    "manufacturer_source": "https://shop.mattel.com/products/barbie-chelsea-doll-small-doll-wearing-removable-checked-dress-with-blonde-hair-blue-eyes-hxm95",
+    "measured_by": "Chelly Wood",
+    "measurement_status": "published measurements of one author's doll, not the user's doll",
+    "source": "https://chellywood.com/2026/07/14/what-are-the-sewing-measurements-for-a-mattel-chelsea-doll-tapemeasuretuesday-sewingmama/",
+    "source_date": "2026-07-14",
+    "source_image": "https://chellywood.com/wp-content/uploads/2026/07/Chelsea-Doll-Measurements.jpg",
+    "specimen_height": 139
+  },
+  "schema": "dresswork/doll-pattern-checks/v1",
+  "seam_checks": [
+    {
+      "left": 10.0,
+      "mismatch_mm": 0.0,
+      "name": "shoulder",
+      "right": 10.0
+    },
+    {
+      "left": 18.027756377319946,
+      "mismatch_mm": 0.0,
+      "name": "body side",
+      "right": 18.027756377319946
+    },
+    {
+      "left": 34.0,
+      "mismatch_mm": 0.0,
+      "name": "sleeve attachment",
+      "right": 34.0
+    },
+    {
+      "left": 35.0,
+      "mismatch_mm": 0.0,
+      "name": "sleeve underarm",
+      "right": 35.0
+    }
+  ],
+  "units": "mm",
+  "version": "0.2.0"
+}
