@@ -44,3 +44,11 @@ print scaling; printer settings still need 100% / actual size.
 Rebuild the supplement with `python tools/chelsea_photo_fit.py`. Its input
 checks authenticate the dated reference files and preview asset. No website
 or existing pattern-generation behavior was changed.
+
+## Publication follow-up
+
+The subsequent publication work adds the preview, comparison, source review,
+worksheet and JSON to the Chelsea atelier and GitHub Pages build. It preserves
+the reference inputs and replaces the worksheet's feature-branch links with
+durable public URLs. See [the publication handoff](2026-12-13-chelsea-pages.md)
+for the reviewed implementation, validation and final deployment receipt.

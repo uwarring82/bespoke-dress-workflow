@@ -1,6 +1,6 @@
 # bespoke-dress-workflow
 
-[Visitor site](https://uwarring82.github.io/bespoke-dress-workflow/) · [Chelsea atelier](https://uwarring82.github.io/bespoke-dress-workflow/chelsea.html) · [A4 sewing guide](examples/chelsea-winter-top-a4.pdf)
+[Visitor site](https://uwarring82.github.io/bespoke-dress-workflow/) · [Chelsea atelier](https://uwarring82.github.io/bespoke-dress-workflow/chelsea.html) · [Winter-look comparison and sources](https://uwarring82.github.io/bespoke-dress-workflow/chelsea-fotovergleich.html) · [A4 sewing guide](examples/chelsea-winter-top-a4.pdf)
 
 Reproducible workflow for one-off, made-to-measure garments: from body
 measurements and a design spec to a parametric pattern, a 3D pre-render and a
@@ -131,6 +131,15 @@ cream knit visualization and a two-page A4 fitting worksheet. Its approximate
 photo observations guide a sleeve trial; they do not establish girths or a
 verified custom fit. The original reference cutting pattern is preserved.
 
+The atelier links to a German visitor page with the front/back **AI concept**,
+the qualified photo comparison, the separate Mattel and independent specimen
+sources, the [two-page A4 fitting worksheet](https://uwarring82.github.io/bespoke-dress-workflow/pattern/chelsea-photo-fit-a4.pdf)
+and the [review JSON](https://uwarring82.github.io/bespoke-dress-workflow/data/chelsea-photo-review-2026-12-13.json).
+The full comparison, source review, reference guide and AI contribution are
+also published as readable HTML. The original photographs are not published.
+[Issue #1](https://github.com/uwarring82/bespoke-dress-workflow/issues/1) remains
+open for the deferred direct measurements and physical fitting.
+
 ### Public configurator (GitHub Pages)
 
 The Pages workflow builds the public reference examples and deploys `site/` on
@@ -143,13 +152,36 @@ make reference
 python -m playwright install chromium
 python tools/render_snapshots.py
 python tools/build_site.py
+python tools/check_publication.py
+python tools/check_configurators.py
 python -m http.server 8000 --directory site
 ```
 
 On Linux, use `python -m playwright install --with-deps chromium` when Chromium's
 system libraries are missing. The Pages workflow installs these automatically.
 Run `python tools/check_configurators.py` after building the site to exercise
-both real WebGL views and their native downloads, as the deployment does.
+both real WebGL views and their native downloads, as the deployment does. It
+also checks the Chelsea publication at 1100, 390 and 320 px widths, source
+citations, navigation, image loading and the worksheet/review downloads.
+Both browser scripts accept `--chrome /path/to/chromium` for an existing
+Chromium installation.
+
+The Pages build and its publication/browser checks run on pull requests;
+deployment runs only from `main`. A generated `publication.json` records the
+commit and hashes of the twelve Chelsea pages/assets. After deployment, check
+the served files rather than relying on a successful build alone:
+
+```bash
+python tools/check_publication.py \
+  --base-url https://uwarring82.github.io/bespoke-dress-workflow/ \
+  --expected-commit FULL_DEPLOYED_COMMIT_SHA
+```
+
+The worksheet is rebuilt with authenticated reference inputs during every
+site build. A stale committed PDF fails the build; the print extra pins
+ReportLab 4.4.9 for byte-reproducible output. To update the worksheet after an
+intentional supplement change, run `python tools/chelsea_photo_fit.py`. Its
+baseline hash checks remain active.
 
 Each site build regenerates the Chelsea reference SVG, printable PDF with
 illustrated guide, and measurement/seam summary from the current YAML.

@@ -51,3 +51,14 @@ illustrates the design; it is not a pattern, an exact construction reproduction
 or evidence of fit. Original photographs are not published. No direct girths,
 fabric behavior or physical fit were verified. The reference pattern is
 preserved; see [the comparison and its limits](chelsea-photo-fit.md).
+
+## Chelsea website publication (2026-12-13)
+
+OpenAI-assisted work added the German [visitor comparison and sources](chelsea-winter-look.md),
+integrated the concept and downloads into the atelier, and converted the full
+documentation into linked HTML. A separate review checked source distinctions,
+fit qualifications, privacy and the preservation of the reference. The PDF now
+links to durable published pages. Automated checks cover missing assets and
+links, download bytes, desktop/mobile layouts, calibrated PDF geometry and
+reproducibility; these checks do not establish physical fit. Direct measurements
+and fitting remain deferred in issue #1.

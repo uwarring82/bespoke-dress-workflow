@@ -1,5 +1,7 @@
 # Chelsea winter look: photo-informed fit review
 
+[Deutsch: Winterlook, Fotovergleich und Quellen](chelsea-winter-look.md).
+
 Two front/back photographs supplied on 2026-12-13 inform this review of the
 particular doll. The original photographs remain attachments and are not
 published here. The existing pattern remains the reference for a different

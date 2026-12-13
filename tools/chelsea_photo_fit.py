@@ -35,7 +35,7 @@ LINE = "#CDD5D5"
 PALE = "#F1F6F5"
 WARM = "#F8F1E7"
 REMOTE = "https://github.com/uwarring82/bespoke-dress-workflow"
-BRANCH = REMOTE + "/blob/feat/chelsea-photo-fit/"
+PUBLISHED = "https://uwarring82.github.io/bespoke-dress-workflow/"
 
 
 def _git_blob_sha(data: bytes) -> str:
@@ -169,7 +169,7 @@ def comparison_page(p, review, pattern):
            "This workflow sews knitted fabric; it is not a stitch-and-row knitting pattern.",
            9, 4.1, bottom=68)
     p.link(19, 73, "View the AI front/back concept - appearance only; fit unverified",
-           BRANCH + review["visualization"]["path"], 8)
+           PUBLISHED + "render/chelsea-photo-knit-preview.png", 8)
     p.line(143, 48, 143, 72)
     p.text(149, 51, "FIT STATUS", 8, True, MUTED)
     p.para(149, 55, 41, "Physical trial pending.\nReference pattern retained.", 9.2, 4.4, True, bottom=69)
@@ -214,8 +214,10 @@ def comparison_page(p, review, pattern):
     nominal = sources["mattel_hxm95"]
     p.text(14, 250, f"Mattel HXM95: nominal {nominal['nominal_height_in']:g} in ({nominal['nominal_height_mm']:g} mm); a different product.", 8.5)
     p.text(14, 256, "Different specimens and endpoints: do not average these into measurements of your doll.", 8.4, color=MUTED)
-    p.link(14, 266, "Source definitions: docs/chelsea-sizing-sources.md", BRANCH + "docs/chelsea-sizing-sources.md", 8.2)
-    p.link(14, 273, "Full comparison: docs/chelsea-photo-fit.md", BRANCH + "docs/chelsea-photo-fit.md", 8.2)
+    p.link(14, 266, "Source definitions: manufacturer and independent measurements",
+           PUBLISHED + "docs/chelsea-sizing-sources.html", 8.2)
+    p.link(14, 273, "Read the full photo comparison online",
+           PUBLISHED + "docs/chelsea-photo-fit.html", 8.2)
     p.link(130, 273, "Frozen original profile", REMOTE + "/blob/" + review["reference_commit"] + "/specs/dolls/chelsea.yaml", 8)
     p.footer(1, reviewed)
 

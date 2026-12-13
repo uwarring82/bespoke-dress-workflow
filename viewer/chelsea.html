@@ -1,3 +1,84 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chelsea · Winteratelier</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#283342;font:16px/1.5 system-ui,sans-serif}header,main{max-width:1100px;margin:auto;padding:20px}header{border-bottom:1px solid #d8d5ca}a{color:#394e68}h1{font:40px Georgia,serif;margin:12px 0}main{display:grid;grid-template-columns: minmax(0,1.5fr) minmax(280px,1fr);gap:24px}.stage,aside{background:white;border:1px solid #dedbd2;border-radius:12px;padding:18px}.stage{position:relative}#view{height:480px;touch-action:none;position:relative}canvas{display:block;width:100%;height:100%}label{display:block;margin:14px 0 4px;font-weight:600}input,select,button{font:inherit;min-height:44px}input[type=range],select{width:100%}button{background:white;border:1px solid #7d8794;border-radius:6px;padding:6px 12px;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #375b89;outline-offset:3px}.palette{display:flex;flex-wrap:wrap;gap:8px}.palette button{width:44px}small{display:block;color:#565e68}#fallback{width:100%;height:100%}#fallback[hidden]{display:none} @media(max-width:720px){main{grid-template-columns:1fr}#view{height:340px}h1{font-size:32px}}
-</style><header><a href="index.html">← Dresswork</a> · <a href="konfigurator.html">Kleider</a><h1>Chelsea · Winteratelier</h1><p>Langarmshirt · feiner Strick · Off-white</p></header><main><section class="stage"><div id="view"><svg id="fallback" viewBox="0 0 220 220" role="img" aria-label="Schematische Vorderansicht"><path id="flat" d="M75 26 L94 20 Q110 43 126 20 L145 26 Q157 30 166 48 L202 139 L175 151 L147 88 L148 203 L72 203 L73 88 L45 151 L18 139 L54 48 Q63 30 75 26Z" fill="#f3efe4" stroke="#777"/></svg></div><p id="status" role="status">Schematische Vorschau; 3D wird geladen.</p><div><button id="front">Vorne</button> <button id="back">Hinten</button> <button id="turn">Drehen ↻</button></div></section><aside><h2>Dein Entwurf</h2><label for="preset">Puppengröße</label><select id="preset"><option value="152.4">Chelsea 15,24 cm</option><option value="135">Chelsea 13,5 cm (Variante)</option><option value="custom">Individuell</option></select><label for="height">Körperhöhe (mm) <output id="heightOut">152,4</output></label><input id="height" type="range" min="120" max="180" step="0.1" value="152.4"><label for="chest">Brustumfang (mm) <output id="chestOut"></output></label><input id="chest" type="range" min="50" max="105" step="1" value="75"><label for="arm">Armlänge (mm) <output id="armOut"></output></label><input id="arm" type="range" min="25" max="55" step="1" value="39"><label for="color">Farbe</label><input type="color" id="color" value="#f3efe4"><div class="palette" id="palette"></div><p><button id="reset">Zurücksetzen</button> <button id="save">Entwurf als JSON</button></p><small>Provisorische Maße, keine vermessene Chelsea-Geometrie. Größenvarianten sind geometrische Skalierungen, keine geprüften Passformen. Die 3D-Ansicht ist eine vereinfachte Formstudie, keine Stoffsimulation.</small><p><a href="pattern/chelsea-winter-top.pdf" download><strong>A4-Schnitt + bebilderte Nähanleitung (PDF)</strong></a></p><p><a href="pattern/chelsea-winter-top.svg">A4-Schnitt als SVG</a> · <a href="pattern/chelsea-winter-top.json">Maße und Nahtprüfung (JSON)</a></p><small>Feste Referenz nach einem von <a href="https://chellywood.com/2026/07/14/what-are-the-sewing-measurements-for-a-mattel-chelsea-doll-tapemeasuretuesday-sewingmama/">Chelly Wood</a> vermessenen 13,9-cm-Exemplar (Brust 67 mm); Passform noch nicht an deiner Puppe geprüft. PDF bei 100 % / tatsächlicher Größe drucken, ohne Seitenanpassung. Das 50-mm-Quadrat und die 100-mm-Linie nachmessen. Die Downloads ändern sich nicht mit den Reglern.</small></aside></main><script src="vendor/three.min.js"></script><script src="chelsea.js"></script></html>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Chelseas Winterlook: KI-Konzept, Fotovergleich, Größenquellen und A4-Unterlagen. Passform noch ungeprüft; Referenzschnitt und 3D-Formstudie.">
+<title>Chelsea · Winteratelier</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f7f5ef;color:#283342;font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1100px;margin:auto;padding:20px}
+header{border-bottom:1px solid #d8d5ca}a{color:#394e68;overflow-wrap:anywhere}
+h1{font:40px Georgia,serif;margin:12px 0}h2{font:28px/1.2 Georgia,serif;margin:0 0 16px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:24px}
+.stage,aside,.publication{background:white;border:1px solid #dedbd2;border-radius:12px;padding:18px}
+.publication{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.publication figure{margin:0}.publication img{display:block;width:100%;height:auto;border-radius:8px}
+figcaption{font-size:14px;color:#565e68;margin-top:10px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.07em;color:#526754;text-transform:uppercase}
+.badge{display:inline-block;background:#f8f1e7;border:1px solid #e1ccae;border-radius:5px;padding:5px 8px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.actions a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #7d8794;border-radius:6px;text-decoration:none}
+.actions .primary{background:#394e68;color:white;border-color:#394e68}
+.stage{position:relative}#view{height:480px;touch-action:none;position:relative}
+canvas{display:block;width:100%;height:100%}
+label{display:block;margin:14px 0 4px;font-weight:600}input,select,button{font:inherit;min-height:44px}
+input[type=range],select{width:100%}button{background:white;border:1px solid #7d8794;border-radius:6px;padding:6px 12px;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #375b89;outline-offset:3px}
+.palette{display:flex;flex-wrap:wrap;gap:8px}.palette button{width:44px}small{display:block;color:#565e68}
+#fallback{width:100%;height:100%}#fallback[hidden]{display:none}
+@media(max-width:720px){main,.publication{grid-template-columns:1fr}#view{height:340px}h1{font-size:32px}h2{font-size:26px}header,main{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Hauptnavigation"><a href="index.html">← Dresswork</a> · <a href="konfigurator.html">Kleider</a> · <a href="chelsea-fotovergleich.html">Fotovergleich &amp; Quellen</a></nav>
+  <h1>Chelsea · Winteratelier</h1>
+  <p>Langarmshirt · feiner Strickstoff · Off-white</p>
+</header>
+<main>
+  <section class="publication" aria-labelledby="winterlook">
+    <figure>
+      <a href="render/chelsea-photo-knit-preview.png" aria-label="KI-Konzept in voller Auflösung öffnen">
+        <img id="knit-preview" src="render/chelsea-photo-knit-preview.png" width="1536" height="1024" alt="KI-Konzept: unsere Chelsea mit cremeweißem Langarmshirt, links von vorn und rechts von hinten">
+      </a>
+      <figcaption><strong>KI-generiertes Konzept · Passform ungeprüft.</strong> Das Bild zeigt die gewünschte Wirkung; es ist keine maßstäbliche Schnittzeichnung und kein Beleg einer Anprobe.</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">Winterlook · Stand 13. Dezember 2026</p>
+      <h2 id="winterlook">Ein Entwurf für unsere Chelsea</h2>
+      <p>Der Fotovergleich und die geprüften Quellen zeigen, was sich bereits sagen lässt. Der bisherige Schnitt bleibt die Referenz eines anderen, 139 mm großen Exemplars.</p>
+      <p class="badge">Direkte Maße und körperliche Anprobe stehen noch aus.</p>
+      <div class="actions">
+        <a id="photo-comparison" class="primary" href="chelsea-fotovergleich.html">Fotovergleich &amp; Quellen</a>
+        <a id="fit-worksheet" href="pattern/chelsea-photo-fit-a4.pdf" download>Anprobenblatt · PDF</a>
+        <a id="photo-review" href="data/chelsea-photo-review-2026-12-13.json" download>Vergleich · JSON</a>
+      </div>
+      <p><small>Das Vergleichs- und Anprobenblatt hat zwei A4-Seiten (Englisch). Die Konstruktion näht Strickstoff; sie enthält keine Maschen- und Reihenanleitung zum Handstricken.</small></p>
+      <p><a id="fitting-checklist" href="https://github.com/uwarring82/bespoke-dress-workflow/issues/1">Offene Checkliste: Messungen und Anprobe · Issue #1</a><br><small>Für später vorgemerkt; jetzt sind keine Maße erforderlich.</small></p>
+    </div>
+  </section>
+  <section class="stage" aria-labelledby="form-study">
+    <h2 id="form-study">Form und Farbe erkunden</h2>
+    <div id="view"><svg id="fallback" viewBox="0 0 220 220" role="img" aria-label="Schematische Vorderansicht"><path id="flat" d="M75 26 L94 20 Q110 43 126 20 L145 26 Q157 30 166 48 L202 139 L175 151 L147 88 L148 203 L72 203 L73 88 L45 151 L18 139 L54 48 Q63 30 75 26Z" fill="#f3efe4" stroke="#777"/></svg></div>
+    <p id="status" role="status">Schematische Vorschau; 3D wird geladen.</p>
+    <div><button id="front">Vorne</button> <button id="back">Hinten</button> <button id="turn">Drehen ↻</button></div>
+  </section>
+  <aside aria-labelledby="design-controls">
+    <h2 id="design-controls">Dein Entwurf</h2>
+    <label for="preset">Puppengröße</label><select id="preset"><option value="152.4">Chelsea 15,24 cm</option><option value="135">Chelsea 13,5 cm (Variante)</option><option value="custom">Individuell</option></select>
+    <label for="height">Körperhöhe (mm) <output id="heightOut">152,4</output></label><input id="height" type="range" min="120" max="180" step="0.1" value="152.4">
+    <label for="chest">Brustumfang (mm) <output id="chestOut"></output></label><input id="chest" type="range" min="50" max="105" step="1" value="75">
+    <label for="arm">Armlänge (mm) <output id="armOut"></output></label><input id="arm" type="range" min="25" max="55" step="1" value="39">
+    <label for="color">Farbe</label><input type="color" id="color" value="#f3efe4"><div class="palette" id="palette"></div>
+    <p><button id="reset">Zurücksetzen</button> <button id="save">Entwurf als JSON</button></p>
+    <small>Provisorische Maße, keine vermessene Chelsea-Geometrie. Größenvarianten sind geometrische Skalierungen, keine geprüften Passformen. Die 3D-Ansicht ist eine vereinfachte Formstudie, keine Stoffsimulation.</small>
+    <p><a href="pattern/chelsea-winter-top.pdf" download><strong>A4-Schnitt + bebilderte Nähanleitung (PDF)</strong></a></p>
+    <p><a href="pattern/chelsea-winter-top.svg">A4-Schnitt als SVG</a> · <a href="pattern/chelsea-winter-top.json">Maße und Nahtprüfung (JSON)</a></p>
+    <small>Feste Referenz nach einem von <a href="https://chellywood.com/2026/07/14/what-are-the-sewing-measurements-for-a-mattel-chelsea-doll-tapemeasuretuesday-sewingmama/">Chelly Wood</a> vermessenen 13,9-cm-Exemplar (Brust 67 mm); Passform noch nicht an deiner Puppe geprüft. PDF bei 100 % / tatsächlicher Größe drucken, ohne Seitenanpassung. Das 50-mm-Quadrat und die 100-mm-Linie nachmessen. <strong>Die Downloads ändern sich nicht mit den Reglern.</strong></small>
+    <p><a href="docs/chelsea.html">Referenzschnitt und Nähhinweise (Englisch)</a></p>
+  </aside>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="chelsea.js"></script>
+</body>
+</html>

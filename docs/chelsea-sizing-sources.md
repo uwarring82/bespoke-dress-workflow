@@ -1,5 +1,7 @@
 # Chelsea sizing: manufacturer and independent sources
 
+[Deutsch: Winterlook, Fotovergleich und Quellen](chelsea-winter-look.md).
+
 Checked 2026-12-13 for the [photo-informed winter-top review](chelsea-photo-fit.md).
 Online sources help establish a reference size, but none identifies all the
 sewing dimensions of the photographed doll. Direct girths and a physical trial
