@@ -1,0 +1,351 @@
+{
+  "schema": "dresswork/doll-photo-review/v1",
+  "review_date": "2026-12-13",
+  "units": "mm",
+  "reference_repository": "uwarring82/bespoke-dress-workflow",
+  "reference_commit": "8c65bae5b433743a0e87436979af9844a5c78915",
+  "reference_git_blobs": {
+    "specs/dolls/chelsea.yaml": "ec4db59d8a2a60422b73915504d9eae30e7c4ee4",
+    "tools/chelsea_pattern.py": "1dc933bafbee716501f146cd842b12ce9ee51c3a"
+  },
+  "status": "photo-informed comparison; target measurements and physical fitting pending",
+  "physical_fit_validated": false,
+  "target_model": {
+    "candidate": "HJY17",
+    "identification_status": "tentative; partly legible neck marking and appearance; not independently confirmed from packaging"
+  },
+  "original_photos_published": false,
+  "photo_observations": {
+    "status": "manual image-plane estimates, not physical measurements",
+    "image_size_px": [
+      1152,
+      1536
+    ],
+    "calibration": "Piecewise scalar interpolation of centimetre value as a function of y between manually selected centimetre marks. Above first visible centimetre mark, extrapolation is approximate and crown result should only be reported as roughly 14-15 cm. Tape and doll are not coplanar; no geometric rectification was possible.",
+    "front": {
+      "filename": "IMG_3500(1).jpeg",
+      "tape_cm": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tape_mark_y_px": [
+        585,
+        648,
+        712,
+        776,
+        842,
+        907,
+        971,
+        1034,
+        1096,
+        1162,
+        1228,
+        1297,
+        1367,
+        1436,
+        1507
+      ],
+      "landmark_y_px": {
+        "crown_approx": 445,
+        "high_shoulder_approx": 680,
+        "shoulder_tip_approx": 690,
+        "underarm_approx": 760,
+        "waist_seam_approx": 830,
+        "upper_hip_approx": 880,
+        "wrist_approx": 935,
+        "crotch_approx": 970,
+        "toe_approx": 1370
+      },
+      "shoulder_joint_span_x_px_approx": [
+        445,
+        610
+      ],
+      "shoulder_span_y_px_approx": 700,
+      "chest_span_x_px_approx": [
+        457,
+        603
+      ],
+      "chest_span_y_px_approx": 785
+    },
+    "back": {
+      "filename": "IMG_3501(1).jpeg",
+      "tape_cm": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tape_mark_y_px": [
+        461,
+        534,
+        610,
+        687,
+        765,
+        841,
+        914,
+        989,
+        1061,
+        1132,
+        1207,
+        1280,
+        1355,
+        1431,
+        1507
+      ],
+      "landmark_y_px": {
+        "high_shoulder_approx": 490,
+        "shoulder_tip_approx": 510,
+        "underarm_approx": 600,
+        "waist_seam_approx": 659,
+        "upper_hip_approx": 710,
+        "wrist_approx": 804,
+        "crotch_approx": 846,
+        "toe_approx": 1284
+      },
+      "shoulder_joint_span_x_px_approx": [
+        381,
+        576
+      ],
+      "shoulder_span_y_px_approx": 525,
+      "chest_span_x_px_approx": [
+        395,
+        552
+      ],
+      "chest_span_y_px_approx": 600
+    },
+    "summary_mm": {
+      "crown_to_toe_apparent_front": [
+        140,
+        150
+      ],
+      "shoulder_to_wrist": [
+        38,
+        43
+      ],
+      "underarm_to_wrist_projected": [
+        26,
+        30
+      ],
+      "shoulder_joint_span": [
+        24,
+        28
+      ],
+      "chest_waist_silhouette_width": [
+        20,
+        23
+      ],
+      "high_shoulder_to_waist_seam": [
+        23,
+        25
+      ],
+      "high_shoulder_to_upper_hip": [
+        29,
+        33
+      ],
+      "high_shoulder_to_crotch": [
+        44,
+        48
+      ]
+    },
+    "uncertainty": "Ranges are practical visual estimates, not statistical intervals. Circumferences cannot be inferred. Tape on table vs raised doll and lateral parallax may introduce additional systematic error."
+  },
+  "reference_finished_dimensions": {
+    "quarter_chest": 18.75,
+    "quarter_hem": 19.75,
+    "armhole_depth": 17.0,
+    "neck_half_width": 8.75,
+    "body_length": 35,
+    "sleeve_length": 35,
+    "closed_chest": 75.0,
+    "closed_hem": 79.0,
+    "sleeve_circumference": 34.0,
+    "cuff_circumference": 34.0,
+    "neck_opening": 38.87322960983394,
+    "back_overlap": 6.0,
+    "back_fold": -3.0,
+    "back_raw": -8.0,
+    "hem_reflected_side": 19.52777777777778,
+    "source_clearance": 32
+  },
+  "reference_body": {
+    "chest": 67,
+    "neck": 35,
+    "hip": 75,
+    "sleeve_inseam": 35,
+    "sleeve_clearance": 32,
+    "collar_to_waist": 26,
+    "underarm_to_waist": 9,
+    "shoulder_to_cuff": 40
+  },
+  "fit_trial": {
+    "sleeve_seam_mm": 30,
+    "reference_sleeve_seam_mm": 35,
+    "method": "Baste an alternative cuff position in the untrimmed reference sleeve; try on with full body and shoulder assembly. Keep sleeve width and original attachment unchanged.",
+    "validation_status": "proposed reversible trial, not a measured or confirmed final length"
+  },
+  "pending_issue": "https://github.com/uwarring82/bespoke-dress-workflow/issues/1",
+  "required_measurements": [
+    {
+      "id": "chest_circumference",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "maximum_hip_circumference",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "hem_level_circumference",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "neck_circumference",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "hand_passage_loop_left",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "hand_passage_loop_right",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "underarm_to_cuff_left",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "underarm_to_cuff_right",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "shoulder_to_cuff",
+      "value_mm": null,
+      "status": "pending"
+    },
+    {
+      "id": "shoulder_to_hem",
+      "value_mm": null,
+      "status": "pending"
+    }
+  ],
+  "external_sources": [
+    {
+      "id": "mattel_hjy17",
+      "kind": "manufacturer",
+      "url": "https://service.mattel.com/us/productDetail.aspx?prodno=HJY17&siteid=27",
+      "additional_url": "https://shopping.mattel.com/de-de/products/barbie-puppe-und-zubehoer-hjy17-de-de",
+      "product_code": "HJY17",
+      "release_year": 2023,
+      "body_measurements_mm": null,
+      "limitation": "Product identity/features available; reviewed pages do not provide tailoring girths or sleeve lengths."
+    },
+    {
+      "id": "mattel_hxm95",
+      "kind": "manufacturer_nominal",
+      "url": "https://shop.mattel.com/products/barbie-chelsea-doll-small-doll-wearing-removable-checked-dress-with-blonde-hair-blue-eyes-hxm95",
+      "product_code": "HXM95",
+      "nominal_height_in": 6,
+      "nominal_height_mm": 152.4,
+      "same_as_target": false,
+      "limitation": "Different product. Nominal marketing height is not a girth or universal uniform-scaling basis."
+    },
+    {
+      "id": "chelly_wood",
+      "kind": "first_person_doll_measurements",
+      "url": "https://chellywood.com/2026/07/14/what-are-the-sewing-measurements-for-a-mattel-chelsea-doll-tapemeasuretuesday-sewingmama/",
+      "image_url": "https://chellywood.com/wp-content/uploads/2026/07/Chelsea-Doll-Measurements.jpg",
+      "image_sha256": "08f9efa00ee8122273dbb332e020da7339d35020252e624f0c473bdcdf249b62",
+      "specimen_identification": "dark-haired Chelsea shown in infographic; SKU not stated",
+      "measurements_mm": {
+        "height": 139,
+        "chest": 67,
+        "waist": 63,
+        "hip": 75,
+        "neck": 35,
+        "shoulder_to_cuff": 40,
+        "sleeve_inseam": 35,
+        "sleeve_clearance": 32
+      },
+      "same_as_target": null,
+      "limitation": "One specimen. Sleeve clearance includes widest arm or hand as needed. Sleeve inseam ends at intended cuff, not necessarily wrist bone."
+    },
+    {
+      "id": "char_caywood",
+      "kind": "first_person_doll_measurements",
+      "url": "https://www.etsy.com/listing/1216250481/pdf-pattern-crochet-for-55-6-inch",
+      "specimen_identification": "Chelsea marked 2010; mark does not establish production date",
+      "reported_inches": {
+        "height": 5.5,
+        "chest": 2.5,
+        "hip": 3,
+        "head": 3.75
+      },
+      "converted_mm": {
+        "height": 139.7,
+        "chest": 63.5,
+        "hip": 76.2,
+        "head": 95.25
+      },
+      "same_as_target": null,
+      "limitation": "One different specimen; no neck, hand or sleeve measurements. Converted precision is arithmetic, not measurement uncertainty."
+    }
+  ],
+  "source_checked_date": "2026-12-13",
+  "visualization": {
+    "path": "examples/chelsea-photo-knit-preview.png",
+    "sha256": "e0a0715e14e79ce30baf7fc18e02e6e61d8197134cfe81cbe2b54e91ae5b8a09",
+    "kind": "AI-generated concept from two user photographs",
+    "fit_evidence": false,
+    "dimensions_guaranteed": false,
+    "design": "Warm off-white fine-knit long-sleeve top with full back opening; no added outfit pieces.",
+    "construction_note": "The reference workflow sews knitted fabric. This is not a stitch-and-row hand-knitting pattern.",
+    "tool": "image_gen.imagegen",
+    "transparent_background": false,
+    "deterministic": false,
+    "prompt": "Use case: identity-preserve / product-mockup. Create a photorealistic miniature clothing try-on of the EXACT Chelsea doll in the two input photographs. Image 1 is the front view of this particular doll; Image 2 is the rear view. Preserve this exact blonde doll's painted blue-grey eyes, face shape, smile, light plastic skin, small childlike doll body, torso, arm and leg lengths, hand shapes, feet, and proportions. This is a plastic toy, not a human or an adult fashion doll. Primary request: show a realistically fine-knitted warm off-white long-sleeve winter top, appropriate to this approximately 14–15 cm doll, as a natural macro product photo. Match the repository's simple design: plain fine-gauge knitted fabric, relaxed gently flared body, modest round neck, straight sleeves with a subtle dropped shoulder, a full centre-back opening with a narrow overlapping closure, softly folded fine hems at waist and wrist (no big separate rib panels). A roughly 3.5 cm finished body length from garment shoulder to hem covers the waist and reaches the upper hip; both sleeves end at the actual wrists, leaving the hands completely exposed. The source pink moulded lower leotard remains visible below the cream top. The top must look physically miniature, with very tiny individual knit stitches, softly realistic fabric thickness, delicate unobtrusive seams and no bulky human-scale yarn or fasteners. Layout: one clean landscape diptych, two equally sized full-doll panels side by side, front view left, back view right. In each, doll lies naturally on the same warm wooden tabletop as the source, straight body and arms as in source. Doll's scalp-to-toe scale must be identical across the two panels; preserve the real toy proportions and anatomy. Arrange the original blonde hair gently away from the top so the neckline and back closure can be seen, without changing its identity. Soft natural daylight, believable contact shadows, focus sharp enough to see the small stitches. Show the top worn on the doll, not floating, not a garment laid next to it. Do not include measuring tapes, rulers, dimension arrows, size numbers, drafting lines, text, watermarks or extra accessories; this is a design preview, not measurement evidence. No trousers, no skirt, no shoes, no hat, no scarf.",
+    "input_roles": [
+      {
+        "filename": "IMG_3500(1).jpeg",
+        "role": "front identity reference",
+        "sha256": "06675014e90dd506b886db715bc634419f624094a7f2f2e678e744425dc2afc9"
+      },
+      {
+        "filename": "IMG_3501(1).jpeg",
+        "role": "back identity reference",
+        "sha256": "ec7671dd8deb23b02c06c633b22d4e88a9b08282957a3094e2797e1f4de2e160"
+      }
+    ]
+  }
+}

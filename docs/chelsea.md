@@ -98,3 +98,11 @@ profile and rebuild before cutting the final fabric.
 
 Project licence remains undecided. Retain the vendored three.js MIT licence
 when distributing the site.
+
+## Particular-doll photo review
+
+The [2026-12-13 photo comparison](chelsea-photo-fit.md) adds a realistic knit
+visualization, A4 fitting worksheet and machine-readable observations for the
+supplied doll photographs. It identifies a sleeve-length fitting question while
+preserving this reference pattern. Photograph estimates and the visualization
+do not establish girths or a verified custom fit.

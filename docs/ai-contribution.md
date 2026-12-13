@@ -41,3 +41,13 @@ source is attributed in the PDF, YAML and `docs/chelsea.md`. The previous
 illustrative body guesses were replaced by one published Chelsea specimen.
 Physical fitting is still unverified. Automated geometry/print checks and a
 separate construction review do not substitute for sewing a trial garment.
+
+## Chelsea photograph review (2026-12-13)
+
+OpenAI-assisted work compared the supplied front/back photographs with the
+existing pattern, documented projected estimates, and prepared an A4 fitting
+worksheet and machine-readable review. An AI-generated cream knit visualization
+illustrates the design; it is not a pattern, an exact construction reproduction
+or evidence of fit. Original photographs are not published. No direct girths,
+fabric behavior or physical fit were verified. The reference pattern is
+preserved; see [the comparison and its limits](chelsea-photo-fit.md).

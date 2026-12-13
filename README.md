@@ -126,6 +126,11 @@ cutting. Confirm the doll's chest, hips, sleeve length and hand passage, then se
 a test in the intended knit. Advertised height alone is not a sewing size.
 See [the handoff, sources and fit limitations](docs/chelsea.md).
 
+The [particular-doll photo comparison](docs/chelsea-photo-fit.md) adds a realistic
+cream knit visualization and a two-page A4 fitting worksheet. Its approximate
+photo observations guide a sleeve trial; they do not establish girths or a
+verified custom fit. The original reference cutting pattern is preserved.
+
 ### Public configurator (GitHub Pages)
 
 The Pages workflow builds the public reference examples and deploys `site/` on
