@@ -23,6 +23,10 @@ It also exercises both real WebGL configurators, size/colour selection, all six
 adult detail images, and the three native JSON/JPEG downloads. This check uses
 software WebGL in Chromium; the chat browser has WebGL disabled, where Chelsea's
 2D fallback, controls and JSON download were verified separately.
+The first WebGL check exposed a display defect: assigning `.hidden` on the SVG
+fallback did not set its `hidden` attribute, so the fallback remained visible
+after the 3D canvas loaded. Explicit attribute changes now control that handover
+and restore the fallback if the graphics context is lost.
 The separate history workflow checks the archived commit and ancestry without
 write permission.
 
