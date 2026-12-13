@@ -13,8 +13,8 @@ change the reference pattern or claim a verified physical fit.
   stays open for direct measurements and fitting.
 
 The remote checkpoint and empty PR discussion were verified before editing.
-The original contribution is retained as an ancestor; publication is added in
-new commits and will use a merge commit rather than rewriting the history.
+The original contribution is retained as an ancestor; publication was added in
+new commits and merged without rewriting the history.
 
 ## What the site build publishes
 
@@ -80,10 +80,45 @@ download was unavailable; CI installs its own browser and repeats the checks.
 
 ## Remote publication receipt
 
-At this implementation checkpoint, merge and deployment are pending. A passing
-build alone must not be reported as a live publication. After final-head CI,
-merge PR #2 with history preserved, wait for the Pages deployment, verify the
-public manifest/files, and record the actual commit and workflow URLs here.
+PR #2 was marked ready after final-head CI succeeded, then merged with both
+parents preserved. Publication was verified on **13 December 2026** after the
+Pages deploy job succeeded.
+
+| Receipt | Verified reference |
+|---|---|
+| Final implementation head | `b6f19a60e11bb6d7e838cfb07e9910a14d93dc11` |
+| History-preserving merge | `d75673efa99fc3d4b673af1a8ab3005cafed7492` |
+| PR unit CI | [49134538238 — success](https://github.com/uwarring82/bespoke-dress-workflow/actions/runs/49134538238) |
+| PR full Pages/browser CI | [49134538169 — success](https://github.com/uwarring82/bespoke-dress-workflow/actions/runs/49134538169) |
+| Merged-main unit CI | [49134914067 — success](https://github.com/uwarring82/bespoke-dress-workflow/actions/runs/49134914067) |
+| Merged-main history verification | [49134913966 — success](https://github.com/uwarring82/bespoke-dress-workflow/actions/runs/49134913966) |
+| Merged-main Pages build and deployment | [49134913938 — success](https://github.com/uwarring82/bespoke-dress-workflow/actions/runs/49134913938) |
+
+The deployed `publication.json` identified merge commit
+`d75673efa99fc3d4b673af1a8ab3005cafed7492`. Its manifest and all twelve listed
+files returned **HTTP 200**. Every served file matched its recorded SHA-256,
+including the 9,892-byte worksheet, 12,234-byte review JSON and 2,868,433-byte
+concept PNG. The original 32,555-byte sewing PDF was also served and verified.
+The final-head CI log independently confirms 79 tests, 14 HTML pages, 91 local
+links, all three viewport widths, both WebGL contexts and five native downloads.
+
+### Live visitor links
+
+- [Chelsea atelier](https://uwarring82.github.io/bespoke-dress-workflow/chelsea.html)
+- [German winter-look comparison and sources](https://uwarring82.github.io/bespoke-dress-workflow/chelsea-fotovergleich.html)
+- [Full photo comparison](https://uwarring82.github.io/bespoke-dress-workflow/docs/chelsea-photo-fit.html)
+- [Full source review](https://uwarring82.github.io/bespoke-dress-workflow/docs/chelsea-sizing-sources.html)
+- [AI front/back concept PNG](https://uwarring82.github.io/bespoke-dress-workflow/render/chelsea-photo-knit-preview.png)
+- [Two-page A4 worksheet PDF](https://uwarring82.github.io/bespoke-dress-workflow/pattern/chelsea-photo-fit-a4.pdf)
+- [Review JSON](https://uwarring82.github.io/bespoke-dress-workflow/data/chelsea-photo-review-2026-12-13.json)
+- [Preserved reference sewing PDF](https://uwarring82.github.io/bespoke-dress-workflow/pattern/chelsea-winter-top.pdf)
+- [Live commit/hash manifest](https://uwarring82.github.io/bespoke-dress-workflow/publication.json)
+
+This receipt is a documentation-only follow-up to the verified merge. It does
+not alter any of the twelve published Chelsea files. The live manifest records
+the deployed revision, including later documentation-only builds; the PR
+discussion records the final follow-up deployment check. No pending publication
+step is being transferred to the next session.
 
 The publication workflow runs unit tests, reference/snapshot builds, generated
 site checks and Chromium checks on PRs before merging. It retains browser
