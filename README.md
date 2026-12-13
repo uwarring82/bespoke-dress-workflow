@@ -49,7 +49,8 @@ dresswork build --design specs/designs/new-look.yaml \
 open private/build/new-look/preview.html
 ```
 
-Optional PNG views of the render: `pip install -e .[snapshot]`, then
+Optional PNG views of the render: install `pip install -e '.[snapshot]'` and
+`python -m playwright install chromium`, then run
 `dresswork snapshot build/new-look/preview.html`.
 
 ## Configurator and project site
@@ -58,8 +59,8 @@ Optional PNG views of the render: `pip install -e .[snapshot]`, then
 `python tools/render_snapshots.py`) assembles a static site: overview, 3D
 previews, pattern sheets, tech packs and a **configurator** with colour wheels
 for fabric, belt, bow and piping, the family monogram W with yarn colours, and a
-final step that stores the selection (`dresswork/selection/v1`) and renders
-detail stills. The site only ever uses example measurements; the exporter
+final step that renders detail stills and downloads the selection
+(`dresswork/selection/v1`) as JSON. The site only ever uses example measurements; the exporter
 refuses files under `private/`.
 
 ## Outputs (per build)
@@ -132,11 +133,16 @@ pushes to `main`. In GitHub repository Settings → Pages, select GitHub Actions
 as the source. Locally:
 
 ```bash
-pip install -e '.[dev,print]' markdown
+pip install -e '.[dev,print,snapshot]' markdown
 make reference
+python -m playwright install chromium
+python tools/render_snapshots.py
 python tools/build_site.py
 python -m http.server 8000 --directory site
 ```
+
+On Linux, use `python -m playwright install --with-deps chromium` when Chromium's
+system libraries are missing. The Pages workflow installs these automatically.
 
 Each site build regenerates the Chelsea reference SVG, printable PDF with
 illustrated guide, and measurement/seam summary from the current YAML.
@@ -151,7 +157,8 @@ configurator remains at reference size 38.
 
 The four original signed commits from the supplied project are retained in
 `history/original-source.bundle`, with original head
-`9e266e50c6a1d656c8ea4d501e73bd71a7f2674a`. The archive import workflow makes
-that history available under `archive/original-source`; the public integration
-connects it to the current source snapshot without rewriting its signed objects.
+`9e266e50c6a1d656c8ea4d501e73bd71a7f2674a`. That history is available under
+`archive/original-source`; the public integration connects it to the current
+source snapshot without rewriting its signed objects. A read-only workflow
+verifies the bundle, archive branch and ancestry.
 See [history/README.md](history/README.md).

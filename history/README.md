@@ -15,7 +15,13 @@ git bundle verify history/original-source.bundle
 git clone history/original-source.bundle original-checkout
 ```
 
-The `Import original source history` workflow fetches this exact bundle and
-publishes its head on `archive/original-source`. It never force-pushes or
-modifies `main`. The integration commit retains that original head as a second
-parent while keeping the current published source tree.
+The original head is published on `archive/original-source`. The integration
+commit retains that original head as a second parent while keeping the current
+published source tree. The `Verify original source history` workflow checks
+the bundle, archive branch and ancestry with read-only repository permission.
+
+During initial publication, the Actions token could receive the original Git
+objects but was not permitted to create a branch containing historical workflow
+files. The connected GitHub app, which had the required workflow permissions,
+created the archive branch and integration commit. No permissions were expanded
+and no signed source commit was rewritten.

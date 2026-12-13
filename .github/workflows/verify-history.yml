@@ -1,19 +1,18 @@
-name: Import original source history
+name: Verify original source history
 on:
   push:
     branches: [main]
-    paths:
-      - history/original-source.bundle
-      - .github/workflows/import-history.yml
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  restore:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify and restore the original signed Git objects
+        with:
+          fetch-depth: 0
+      - name: Verify the original bundle, archive branch and ancestry
         shell: bash
         run: |
           set -euo pipefail
@@ -21,4 +20,5 @@ jobs:
           git -c core.hooksPath=/dev/null fetch history/original-source.bundle refs/heads/main:refs/remotes/bundle/main
           test "$(git rev-parse refs/remotes/bundle/main)" = '9e266e50c6a1d656c8ea4d501e73bd71a7f2674a'
           test "$(git rev-list --count refs/remotes/bundle/main)" = '4'
-          git -c core.hooksPath=/dev/null push origin refs/remotes/bundle/main:refs/heads/archive/original-source
+          test "$(git rev-parse refs/remotes/origin/archive/original-source)" = '9e266e50c6a1d656c8ea4d501e73bd71a7f2674a'
+          git merge-base --is-ancestor refs/remotes/bundle/main HEAD
